@@ -1,4 +1,4 @@
-local _ = require("gettext")
+local _ = require("i18n")
 
 local DispatcherIntegration = {
     DASHBOARD_ACTION_ID = "dreamdiary_open_dashboard",

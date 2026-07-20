@@ -1,4 +1,4 @@
-local _ = require("gettext")
+local _ = require("i18n")
 
 local Presentation = require("ui/presentation")
 
@@ -15,14 +15,16 @@ function Dashboard:new(options)
         on_open = options.on_open,
         on_hold = options.on_hold,
         on_all = options.on_all,
+        on_unlock = options.on_unlock,
+        on_settings = options.on_settings,
+        on_closed = options.on_closed,
+        history_locked = options.history_locked,
         ui_manager = options.ui_manager or require("ui/uimanager"),
         menu_class = options.menu_class or require("ui/widget/menu"),
     }, self)
 end
 
 function Dashboard:buildItems()
-    local recent = self.dreams:list({ limit = 5, offset = 0, preview_length = 120 })
-    local total = self.dreams:count()
     local items = {
         {
             text = "+ " .. _("Record a dream"),
@@ -32,11 +34,32 @@ function Dashboard:buildItems()
         },
     }
 
+    if self.history_locked and self.history_locked() then
+        table.insert(items, {
+            text = _("Unlock dream history"),
+            separator = true,
+            callback = self.on_unlock,
+        })
+        table.insert(items, {
+            text = _("Settings"),
+            callback = self.on_settings,
+        })
+        return items
+    end
+
+    local recent = self.dreams:list({ limit = 5, offset = 0, preview_length = 120 })
+    local total = self.dreams:count()
+
     if #recent == 0 then
         table.insert(items, {
             text = _("No dreams recorded yet. Write down whatever you remember."),
             dim = true,
             select_enabled = false,
+        })
+        table.insert(items, {
+            text = _("Settings"),
+            separator = true,
+            callback = self.on_settings,
         })
         return items
     end
@@ -71,6 +94,10 @@ function Dashboard:buildItems()
         separator = true,
         callback = self.on_all,
     })
+    table.insert(items, {
+        text = _("Settings"),
+        callback = self.on_settings,
+    })
     return items
 end
 
@@ -96,11 +123,13 @@ function Dashboard:show()
         onClose = function()
             self.ui_manager:close(menu)
             self.menu = nil
+            if self.on_closed then self.on_closed() end
             return true
         end,
         onCloseAllMenus = function()
             self.ui_manager:close(menu)
             self.menu = nil
+            if self.on_closed then self.on_closed() end
             return true
         end,
     }

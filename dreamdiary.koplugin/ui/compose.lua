@@ -1,4 +1,7 @@
-local _ = require("gettext")
+local _ = require("i18n")
+local util = require("util")
+
+local Mood = require("core/mood")
 
 local Compose = {}
 Compose.__index = Compose
@@ -24,20 +27,126 @@ function Compose:new(options)
 
     local instance = {
         dreams = options.dreams,
+        settings = options.settings,
         dream = dream,
         recorded_at = recorded_at,
         dream_date = dream_date or os.date("%Y-%m-%d"),
+        title = dream and dream.title or nil,
+        mood = dream and dream.mood or nil,
         date_changed = false,
         on_saved = options.on_saved,
         on_closed = options.on_closed,
         ui_manager = options.ui_manager or require("ui/uimanager"),
         input_dialog = options.input_dialog or require("ui/widget/inputdialog"),
+        button_dialog = options.button_dialog or require("ui/widget/buttondialog"),
         date_time_widget = options.date_time_widget or require("ui/widget/datetimewidget"),
         confirm_box = options.confirm_box or require("ui/widget/confirmbox"),
         info_message = options.info_message or require("ui/widget/infomessage"),
         notification = options.notification or require("ui/widget/notification"),
     }
     return setmetatable(instance, self)
+end
+
+function Compose:isEnabled(key)
+    return self.settings and self.settings:get(key) == true
+end
+
+local function shortValue(value, fallback)
+    if type(value) ~= "string" or value == "" then
+        return fallback
+    end
+    local cleaned = value:gsub("%s+", " "):match("^%s*(.-)%s*$")
+    local chars = util.splitToChars(cleaned)
+    if #chars > 36 then
+        local shortened = {}
+        for index = 1, 36 do shortened[index] = chars[index] end
+        cleaned = table.concat(shortened) .. "..."
+    end
+    return cleaned
+end
+
+function Compose:titleButtonLabel()
+    return _("Title:") .. " " .. shortValue(self.title, _("Not set"))
+end
+
+function Compose:moodButtonLabel()
+    return _("Mood:") .. " " .. (self.mood and Mood.label(self.mood) or _("Not set"))
+end
+
+function Compose:updateFieldButton(id, text)
+    if self.dialog and self.dialog.button_table then
+        local button = self.dialog.button_table:getButtonById(id)
+        if button then
+            button:setText(text, button.width)
+            button:refresh()
+        end
+    end
+end
+
+function Compose:showTitleEditor()
+    local title_dialog
+    title_dialog = self.input_dialog:new {
+        title = _("Dream title"),
+        input = self.title or "",
+        input_hint = _("Optional title"),
+        condensed = true,
+        allow_newline = false,
+        cursor_at_end = true,
+        buttons = {
+            {
+                {
+                    text = _("Cancel"),
+                    callback = function() self.ui_manager:close(title_dialog) end,
+                },
+                {
+                    text = _("Set title"),
+                    callback = function()
+                        local value = title_dialog:getInputText()
+                        self.title = value:match("^%s*(.-)%s*$")
+                        if self.title == "" then self.title = nil end
+                        self.ui_manager:close(title_dialog)
+                        self:updateFieldButton("dream_title", self:titleButtonLabel())
+                    end,
+                },
+            },
+        },
+    }
+    self.ui_manager:show(title_dialog)
+    title_dialog:onShowKeyboard()
+end
+
+function Compose:showMoodPicker()
+    local mood_dialog
+    local buttons = { {
+        {
+            text = _("Not set"),
+            callback = function()
+                self.mood = nil
+                self.ui_manager:close(mood_dialog)
+                self:updateFieldButton("dream_mood", self:moodButtonLabel())
+            end,
+        },
+    } }
+    for _, key in ipairs(Mood.KEYS) do
+        local selected = key
+        table.insert(buttons, { {
+            text = Mood.label(key),
+            callback = function()
+                self.mood = selected
+                self.ui_manager:close(mood_dialog)
+                self:updateFieldButton("dream_mood", self:moodButtonLabel())
+            end,
+        } })
+    end
+    table.insert(buttons, { {
+        text = _("Cancel"),
+        callback = function() self.ui_manager:close(mood_dialog) end,
+    } })
+    mood_dialog = self.button_dialog:new {
+        title = _("Mood on waking"),
+        buttons = buttons,
+    }
+    self.ui_manager:show(mood_dialog)
 end
 
 function Compose:showMessage(text)
@@ -104,6 +213,12 @@ function Compose:save()
     end
 
     local input = { body = self.dialog:getInputText() }
+    if self:isEnabled("title_enabled") then
+        input.title = self.title or ""
+    end
+    if self:isEnabled("mood_enabled") then
+        input.mood = self.mood or ""
+    end
     local ok, saved, error_code
     if self.dream then
         input.dream_date = self.dream_date
@@ -157,6 +272,8 @@ function Compose:cancel()
     local has_changes
     if self.dream then
         has_changes = current_body ~= self.dream.body or self.dream_date ~= self.dream.dream_date
+            or (self:isEnabled("title_enabled") and self.title ~= self.dream.title)
+            or (self:isEnabled("mood_enabled") and self.mood ~= self.dream.mood)
     else
         has_changes = hasContent(current_body) or self.date_changed
     end
@@ -186,6 +303,47 @@ function Compose:show()
         return self.dialog
     end
 
+    local field_rows = {}
+    if self:isEnabled("title_enabled") then
+        table.insert(field_rows, { {
+            text = self:titleButtonLabel(),
+            id = "dream_title",
+            callback = function() self:showTitleEditor() end,
+        } })
+    end
+    if self:isEnabled("mood_enabled") then
+        table.insert(field_rows, { {
+            text = self:moodButtonLabel(),
+            id = "dream_mood",
+            callback = function() self:showMoodPicker() end,
+        } })
+    end
+    table.insert(field_rows, {
+        {
+            text = _("Change date"),
+            id = "dream_date",
+            callback = function()
+                self:showDatePicker()
+            end,
+        },
+    })
+    table.insert(field_rows, {
+        {
+            text = _("Cancel"),
+            id = "close",
+            callback = function()
+                self:cancel()
+            end,
+        },
+        {
+            text = self.dream and _("Save changes") or _("Save dream"),
+            id = "save",
+            callback = function()
+                self:save()
+            end,
+        },
+    })
+
     local dialog
     dialog = self.input_dialog:new {
         title = self.dream and _("Edit dream") or _("Record a dream"),
@@ -196,33 +354,7 @@ function Compose:show()
         condensed = true,
         allow_newline = true,
         cursor_at_end = true,
-        buttons = {
-            {
-                {
-                    text = _("Change date"),
-                    id = "dream_date",
-                    callback = function()
-                        self:showDatePicker()
-                    end,
-                },
-            },
-            {
-                {
-                    text = _("Cancel"),
-                    id = "close",
-                    callback = function()
-                        self:cancel()
-                    end,
-                },
-                {
-                    text = self.dream and _("Save changes") or _("Save dream"),
-                    id = "save",
-                    callback = function()
-                        self:save()
-                    end,
-                },
-            },
-        },
+        buttons = field_rows,
     }
 
     self.dialog = dialog

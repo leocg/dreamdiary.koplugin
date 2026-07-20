@@ -4,7 +4,7 @@
 
 Dream Diary é um diário de sonhos local e offline-first para KOReader. O objetivo principal é simples: permitir que você acorde, abra uma ação e comece a escrever antes que o sonho desapareça.
 
-> Estado do desenvolvimento: a v0.1 está em desenvolvimento ativo. O DD-P04 adiciona dashboard nativo, sonhos recentes, histórico paginado, leitura completa, edição de corpo/data e exclusão confirmada. Preferências, proteção por PIN e traduções no runtime ainda estão pendentes.
+> Estado do desenvolvimento: a v0.1 está em desenvolvimento ativo. O DD-P05 adiciona preferências persistentes, Title e Mood opcionais, atribuição de data configurável, localização runtime em inglês/português brasileiro e os três modos de proteção por PIN. O aceite manual em dispositivo ainda está pendente.
 
 O plugin fica fixado diretamente no menu **Tools** do KOReader, depois do BookOrbit quando ele estiver instalado ou depois do Calibre nos demais casos. Não é necessário abrir `Mais ferramentas`.
 
@@ -13,11 +13,11 @@ O plugin fica fixado diretamente no menu **Tools** do KOReader, depois do BookOr
 - Captura rápida em tela cheia, com o corpo do sonho recebendo o foco primeiro. *(Implementada no DD-P03.)*
 - Armazenamento local em SQLite, sem conta, telemetria ou requests de rede no runtime.
 - Dashboard, histórico paginado, detalhe, edição de corpo/data e exclusão confirmada. *(Implementados no DD-P04.)*
-- Campos Title e Mood opcionais, desligados por padrão.
-- Três modos de data: dia de acordar, dia de dormir ou data do registro.
-- Inglês e português brasileiro, com detecção automática e fallback em inglês.
+- Campos Title e Mood opcionais, desligados por padrão. *(Implementados no DD-P05.)*
+- Três modos de data: dia de acordar, dia de dormir ou data do registro. *(Implementados no DD-P05.)*
+- Inglês e português brasileiro, com detecção automática e fallback em inglês. *(Implementados no DD-P05.)*
 - Menu do KOReader, ações para gesto/teclado e Quick Action do SimpleUI.
-- Proteção opcional por PIN com três níveis:
+- Proteção opcional por PIN com três níveis. *(Implementada no DD-P05.)*
   - **Desativado:** sem PIN.
   - **Somente histórico:** registrar continua imediato; sonhos salvos e histórico exigem o PIN.
   - **Proteção completa:** o PIN também é exigido antes de registrar.
@@ -47,6 +47,8 @@ Depois reinicie o KOReader ou o emulador. Selecione **Dream Diary** diretamente 
 
 Duas ações gerais do KOReader ficam disponíveis para gestos e ações de sistema do SimpleUI: `Dream Diary: Dashboard` abre o dashboard, enquanto `Dream Diary: Add new` o ignora e abre a captura diretamente.
 
+Abra `Configurações` no final do dashboard do Diário de Sonhos para configurar campos opcionais, atribuição da data do sonho, início da noite, proteção por PIN e idioma. Title e Mood não adicionam nenhum controle ao registro enquanto estiverem desligados. Quando ativados, aparecem como ações nativas secundárias, enquanto o corpo do sonho mantém o foco inicial do teclado.
+
 O emulador SDL do macOS identifica o teclado do computador como teclado físico, então o KOReader oculta o teclado virtual por padrão. Para testar o teclado na tela, ative **Configurações do KOReader → Teclado → Mostrar teclado virtual**; com um campo de texto em foco, **Shift + Home** também o alterna temporariamente. Um teste no Kindle físico continua obrigatório antes da release para validar toque real, atualização e-ink e comportamento do teclado no dispositivo.
 
 Execute a suíte automatizada pelo checkout do KOReader para usar o mesmo LuaJIT e a mesma biblioteca SQLite do plugin:
@@ -66,7 +68,7 @@ Ainda não existe release para usuários finais. Quando a v0.1.0 estiver dispon�
 
 ## Traduções
 
-Inglês é o idioma-fonte e fallback. Português brasileiro acompanha a v0.1. O projeto usa arquivos Gettext POT/PO portáveis; um fluxo comunitário pelo Crowdin será configurado depois que as strings públicas estabilizarem.
+Inglês é o idioma-fonte e fallback. Português brasileiro acompanha a v0.1. O projeto usa um catálogo Gettext isolado em `dreamdiary.koplugin/locale`, portanto mudar o idioma do plugin não substitui as traduções globais do KOReader. O modo Automático usa português brasileiro quando o KOReader está em uma localidade portuguesa e inglês nos demais casos. Os arquivos POT/PO portáveis são a fonte para contribuições; um fluxo comunitário pelo Crowdin será configurado depois que as strings públicas estabilizarem.
 
 ## Roadmap
 

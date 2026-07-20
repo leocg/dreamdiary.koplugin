@@ -1,4 +1,5 @@
 local Validation = {}
+local Mood = require("core/mood")
 
 local VALID_DATE_BASIS = {
     manual = true,
@@ -96,7 +97,7 @@ function Validation.mood(value)
     if value == nil then
         return nil
     end
-    if not value:match("^[a-z0-9_%-]+$") then
+    if not Mood.isValid(value) then
         return nil, "invalid_mood"
     end
     return value

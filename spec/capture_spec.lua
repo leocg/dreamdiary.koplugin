@@ -33,6 +33,25 @@ local function harness(dreams, options)
                 text = options.input,
                 keyboard_shown = false,
             }
+            local buttons = {}
+            for _, row in ipairs(options.buttons or {}) do
+                for _, definition in ipairs(row) do
+                    if definition.id then
+                        buttons[definition.id] = {
+                            text = definition.text,
+                            width = 400,
+                            setText = function(self, text, width)
+                                self.text = text
+                                self.set_width = width
+                            end,
+                            refresh = function(self) self.refreshed = true end,
+                        }
+                    end
+                end
+            end
+            dialog.button_table = {
+                getButtonById = function(_, id) return buttons[id] end,
+            }
             function dialog:getInputText()
                 return self.text
             end
@@ -47,11 +66,13 @@ local function harness(dreams, options)
     }
     local compose = Compose:new({
         dreams = dreams,
+        settings = options.settings,
         dream = options.dream,
         on_saved = options.on_saved,
         on_closed = options.on_closed,
         ui_manager = ui_manager,
         input_dialog = input_dialog,
+        button_dialog = options.button_dialog or widgetClass("button"),
         date_time_widget = options.date_time_widget or widgetClass("date"),
         confirm_box = widgetClass("confirm"),
         info_message = widgetClass("info"),
@@ -73,6 +94,60 @@ describe("Dream capture", function()
         assert.are.equal("dream_date", dialog.options.buttons[1][1].id)
         assert.are.equal("close", dialog.options.buttons[2][1].id)
         assert.are.equal("save", dialog.options.buttons[2][2].id)
+    end)
+
+    it("adds Title and Mood only when their preferences are enabled", function()
+        local received
+        local settings = {
+            get = function(_, key)
+                return key == "title_enabled" or key == "mood_enabled"
+            end,
+        }
+        local compose = harness({
+            create = function(_, input)
+                received = input
+                return { id = 12, body = input.body, title = input.title, mood = input.mood }
+            end,
+        }, { settings = settings })
+        compose.title = "Casa azul"
+        compose.mood = "calm"
+        local dialog = compose:show()
+        dialog.text = "Eu caminhava pela casa."
+
+        assert.are.equal("dream_title", dialog.options.buttons[1][1].id)
+        assert.are.equal("dream_mood", dialog.options.buttons[2][1].id)
+        assert.are.equal("dream_date", dialog.options.buttons[3][1].id)
+        assert.is_true(dialog.keyboard_shown)
+        assert.is_true(compose:save())
+        assert.are.equal("Casa azul", received.title)
+        assert.are.equal("calm", received.mood)
+    end)
+
+    it("updates Title and Mood labels immediately after their pickers close", function()
+        local settings = {
+            get = function(_, key)
+                return key == "title_enabled" or key == "mood_enabled"
+            end,
+        }
+        local compose, shown = harness({ create = function() end }, { settings = settings })
+        local dialog = compose:show()
+
+        dialog.options.buttons[1][1].callback()
+        local title_dialog = shown[2]
+        title_dialog.text = "Casa azul"
+        title_dialog.options.buttons[1][2].callback()
+        local title_button = dialog.button_table:getButtonById("dream_title")
+        assert.matches("Casa azul", title_button.text)
+        assert.are.equal(400, title_button.set_width)
+        assert.is_true(title_button.refreshed)
+
+        dialog.options.buttons[2][1].callback()
+        local mood_dialog = shown[3]
+        mood_dialog.buttons[3][1].callback()
+        local mood_button = dialog.button_table:getButtonById("dream_mood")
+        assert.matches("Calm", mood_button.text)
+        assert.are.equal(400, mood_button.set_width)
+        assert.is_true(mood_button.refreshed)
     end)
 
     it("saves Unicode text, closes the editor, and gives short feedback", function()

@@ -1,4 +1,4 @@
-local _ = require("gettext")
+local _ = require("i18n")
 
 local Presentation = require("ui/presentation")
 
@@ -14,6 +14,7 @@ function DreamList:new(options)
         on_record = options.on_record,
         on_open = options.on_open,
         on_hold = options.on_hold,
+        on_closed = options.on_closed,
         batch_size = options.batch_size or 100,
         ui_manager = options.ui_manager or require("ui/uimanager"),
         menu_class = options.menu_class or require("ui/widget/menu"),
@@ -104,11 +105,13 @@ function DreamList:show()
         onClose = function()
             self.ui_manager:close(menu)
             self.menu = nil
+            if self.on_closed then self.on_closed() end
             return true
         end,
         onCloseAllMenus = function()
             self.ui_manager:close(menu)
             self.menu = nil
+            if self.on_closed then self.on_closed() end
             return true
         end,
     }

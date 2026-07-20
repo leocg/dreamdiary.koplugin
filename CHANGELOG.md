@@ -27,6 +27,13 @@ The project follows [Semantic Versioning](https://semver.org/).
 - Identifiable delete confirmation, list long-press actions, and automatic surface refresh after CRUD.
 - Automated UI tests for empty/populated states, fallback labels, batching, detail actions, editing, and deletion.
 - Separate `Dream Diary: Dashboard` and `Dream Diary: Add new` Dispatcher actions.
+- DD-P05 persistent preferences stored separately from the dream database.
+- Optional Title and five-label Mood capture, both disabled by default.
+- Runtime-selectable wake-up, sleep, and record date assignment with a configurable night boundary.
+- Isolated English/Brazilian Portuguese Gettext catalogs with automatic locale detection and English fallback.
+- Salted PBKDF2 PIN derivation, persistent progressive throttling, and session relocking.
+- Off, History only, and Full protection modes, including a non-querying locked dashboard in History only.
+- Native Dream Diary settings, numeric PIN keypad, PIN limitation warning, and automated preference/security/i18n coverage.
 
 ### Changed
 

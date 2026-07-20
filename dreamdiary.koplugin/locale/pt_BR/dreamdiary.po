@@ -1,0 +1,381 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Dream Diary 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/leoborges/koreader-dream-diary/issues\n"
+"PO-Revision-Date: 2026-07-20 15:45-0300\n"
+"Last-Translator: Leandro Borges <leo@bravocreative.com.br>\n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "A secure PIN could not be created on this device."
+msgstr "Não foi possível criar um PIN seguro neste dispositivo."
+
+msgid "About PIN protection"
+msgstr "Sobre a proteção por PIN"
+
+msgid "All dreams"
+msgstr "Todos os sonhos"
+
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "Calm"
+msgstr "Calmo"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Capture and revisit dreams locally, privately, and without leaving KOReader."
+msgstr "Registre e releia sonhos localmente, com privacidade e sem sair do KOReader."
+
+msgid "Capture fields"
+msgstr "Campos de registro"
+
+msgid "Change PIN"
+msgstr "Alterar PIN"
+
+msgid "Change date"
+msgstr "Alterar data"
+
+msgid "Clear"
+msgstr "Limpar"
+
+msgid "Confirm PIN"
+msgstr "Confirmar PIN"
+
+msgid "Continue"
+msgstr "Continuar"
+
+msgid "Create PIN"
+msgstr "Criar PIN"
+
+msgid "Date assignment"
+msgstr "Atribuição da data"
+
+msgid "Delete"
+msgstr "Excluir"
+
+msgid "Delete dream"
+msgstr "Excluir sonho"
+
+msgid "Delete this dream?"
+msgstr "Excluir este sonho?"
+
+msgid "Discard changes"
+msgstr "Descartar alterações"
+
+msgid "Discard dream"
+msgstr "Descartar sonho"
+
+msgid ""
+"Discard this dream?\n"
+"\n"
+"Your text will not be saved."
+msgstr ""
+"Descartar este sonho?\n"
+"\n"
+"Seu texto não será salvo."
+
+msgid ""
+"Discard your changes?\n"
+"\n"
+"Your edits will not be saved."
+msgstr ""
+"Descartar suas alterações?\n"
+"\n"
+"Suas edições não serão salvas."
+
+msgid "Disturbing"
+msgstr "Perturbador"
+
+msgid "Dream"
+msgstr "Sonho"
+
+msgid "Dream Diary"
+msgstr "Diário de Sonhos"
+
+msgid ""
+"Dream Diary could not initialize local storage.\n"
+"\n"
+"Restart KOReader and check the log for details."
+msgstr ""
+"O Diário de Sonhos não conseguiu inicializar o armazenamento local.\n"
+"\n"
+"Reinicie o KOReader e consulte o log para obter detalhes."
+
+msgid "Dream Diary could not load the dashboard."
+msgstr "O Diário de Sonhos não conseguiu carregar o painel."
+
+msgid "Dream Diary could not load the dream list."
+msgstr "O Diário de Sonhos não conseguiu carregar a lista de sonhos."
+
+msgid "Dream Diary settings"
+msgstr "Configurações do Diário de Sonhos"
+
+msgid "Dream Diary: Add new"
+msgstr "Diário de Sonhos: Adicionar novo"
+
+msgid "Dream Diary: Dashboard"
+msgstr "Diário de Sonhos: Painel"
+
+msgid "Dream date"
+msgstr "Data do sonho"
+
+msgid "Dream date:"
+msgstr "Data do sonho:"
+
+msgid "Dream deleted."
+msgstr "Sonho excluído."
+
+msgid "Dream saved."
+msgstr "Sonho salvo."
+
+msgid "Dream title"
+msgstr "Título do sonho"
+
+msgid "Dream updated."
+msgstr "Sonho atualizado."
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Edit dream"
+msgstr "Editar sonho"
+
+msgid "English"
+msgstr "Inglês"
+
+msgid "Enter PIN"
+msgstr "Digite o PIN"
+
+msgid "Enter current PIN"
+msgstr "Digite o PIN atual"
+
+msgid "Full protection"
+msgstr "Proteção completa"
+
+msgid "History only"
+msgstr "Somente histórico"
+
+msgid "I understand"
+msgstr "Eu entendo"
+
+msgid "Incorrect PIN."
+msgstr "PIN incorreto."
+
+msgid "Interface language"
+msgstr "Idioma da interface"
+
+msgid "Keep dream"
+msgstr "Manter sonho"
+
+msgid "Keep writing"
+msgstr "Continuar escrevendo"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Mood on waking"
+msgstr "Humor ao acordar"
+
+msgid "Mood:"
+msgstr "Humor:"
+
+msgid "Neutral"
+msgstr "Neutro"
+
+msgid "Night starts at"
+msgstr "A noite começa às"
+
+msgid "No PIN gate"
+msgstr "Sem bloqueio por PIN"
+
+msgid "No digits entered"
+msgstr "Nenhum dígito inserido"
+
+msgid "No dreams recorded yet. Write down whatever you remember."
+msgstr "Nenhum sonho registrado. Anote o que você conseguir lembrar."
+
+msgid "Not set"
+msgstr "Não definido"
+
+msgid "Off"
+msgstr "Desativado"
+
+msgid "On"
+msgstr "Ativado"
+
+msgid "Optional title"
+msgstr "Título opcional"
+
+msgid "PIN must contain 4 to 12 digits."
+msgstr "O PIN deve conter de 4 a 12 dígitos."
+
+msgid "PIN protection"
+msgstr "Proteção por PIN"
+
+msgid ""
+"PIN protects access inside KOReader. It does not encrypt your dream database or backups.\n"
+"\n"
+"Someone with direct access to the device files may still read your dreams."
+msgstr ""
+"O PIN protege o acesso dentro do KOReader. Ele não criptografa o banco de sonhos nem os backups.\n"
+"\n"
+"Alguém com acesso direto aos arquivos do dispositivo ainda poderá ler seus sonhos."
+
+msgid "PINs do not match. Try again."
+msgstr "Os PINs não coincidem. Tente novamente."
+
+msgid "Pleasant"
+msgstr "Agradável"
+
+msgid "Português (Brasil)"
+msgstr "Português (Brasil)"
+
+msgid "Privacy"
+msgstr "Privacidade"
+
+msgid "Recent dreams"
+msgstr "Sonhos recentes"
+
+msgid "Record a dream"
+msgstr "Registrar um sonho"
+
+msgid "Record date"
+msgstr "Data do registro"
+
+msgid "Recorded:"
+msgstr "Registrado em:"
+
+msgid "Recording stays instant; saved dreams are protected"
+msgstr "O registro continua imediato; sonhos salvos ficam protegidos"
+
+msgid "Save PIN"
+msgstr "Salvar PIN"
+
+msgid "Save changes"
+msgstr "Salvar alterações"
+
+msgid "Save dream"
+msgstr "Salvar sonho"
+
+msgid "Set PIN"
+msgstr "Definir PIN"
+
+msgid "Set date"
+msgstr "Definir data"
+
+msgid "Set time"
+msgstr "Definir horário"
+
+msgid "Set title"
+msgstr "Definir título"
+
+msgid "Settings"
+msgstr "Configurações"
+
+msgid "Show Mood"
+msgstr "Exibir Humor"
+
+msgid "Show Title"
+msgstr "Exibir Título"
+
+msgid "Sleep date"
+msgstr "Data de dormir"
+
+msgid "The PIN could not be saved."
+msgstr "Não foi possível salvar o PIN."
+
+msgid ""
+"The PIN is a privacy barrier inside KOReader. It does not encrypt the SQLite database or backups.\n"
+"\n"
+"History only keeps recording instant and protects saved dreams. Full protection also asks for the PIN before recording."
+msgstr ""
+"O PIN é uma barreira de privacidade dentro do KOReader. Ele não criptografa o banco SQLite nem os backups.\n"
+"\n"
+"Somente histórico mantém o registro imediato e protege sonhos salvos. Proteção completa também pede o PIN antes de registrar."
+
+msgid "The PIN is also required before recording"
+msgstr "O PIN também é solicitado antes de registrar"
+
+msgid "The dream was not deleted. Try again."
+msgstr "O sonho não foi excluído. Tente novamente."
+
+msgid "This boundary is used to assign dreams to the sleep or wake-up date."
+msgstr "Este limite é usado para atribuir sonhos à data de dormir ou de acordar."
+
+msgid "This cannot be undone."
+msgstr "Esta ação não pode ser desfeita."
+
+msgid "This dream could not be found."
+msgstr "Este sonho não foi encontrado."
+
+msgid "This dream could not be opened for editing."
+msgstr "Não foi possível abrir este sonho para edição."
+
+msgid "Title:"
+msgstr "Título:"
+
+msgid "Too many attempts. Try again in %1 seconds."
+msgstr "Muitas tentativas. Tente novamente em %1 segundos."
+
+msgid "Uneasy"
+msgstr "Inquieto"
+
+msgid "Unlock"
+msgstr "Desbloquear"
+
+msgid "Unlock dream history"
+msgstr "Desbloquear histórico de sonhos"
+
+msgid "Untitled dream"
+msgstr "Sonho sem título"
+
+msgid "Wake-up date"
+msgstr "Data de acordar"
+
+msgid "Write something you remember before saving."
+msgstr "Escreva algo de que se lembra antes de salvar."
+
+msgid "Write whatever you remember…"
+msgstr "Escreva o que você conseguir lembrar…"
+
+msgid ""
+"Your changes were not saved.\n"
+"\n"
+"Your text is still here. Check the fields and try again."
+msgstr ""
+"Suas alterações não foram salvas.\n"
+"\n"
+"Seu texto continua aqui. Verifique os campos e tente novamente."
+
+msgid ""
+"Your changes were not saved.\n"
+"\n"
+"Your text is still here. Try again."
+msgstr ""
+"Suas alterações não foram salvas.\n"
+"\n"
+"Seu texto continua aqui. Tente novamente."
+
+msgid ""
+"Your dream was not saved.\n"
+"\n"
+"Your text is still here. Check the fields and try again."
+msgstr ""
+"Seu sonho não foi salvo.\n"
+"\n"
+"Seu texto continua aqui. Verifique os campos e tente novamente."
+
+msgid ""
+"Your dream was not saved.\n"
+"\n"
+"Your text is still here. Try again."
+msgstr ""
+"Seu sonho não foi salvo.\n"
+"\n"
+"Seu texto continua aqui. Tente novamente."

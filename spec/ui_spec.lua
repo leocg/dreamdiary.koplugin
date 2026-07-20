@@ -68,7 +68,7 @@ describe("Dream presentation", function()
     it("builds an identifiable detail and delete prompt", function()
         local dream = summary(3, "Eu caminhava pela praia", { mood = "calm" })
         assert.matches("Dream date:", Presentation.detailText(dream))
-        assert.matches("Mood: calm", Presentation.detailText(dream))
+        assert.matches("Mood: Calm", Presentation.detailText(dream))
         assert.matches("Eu caminhava pela praia", Presentation.detailText(dream))
         assert.matches("2026%-07%-20", Presentation.deletePrompt(dream))
         assert.matches("Eu caminhava", Presentation.deletePrompt(dream))
@@ -91,7 +91,8 @@ describe("Dream Diary dashboard", function()
         assert.is_true(items[1].bold)
         assert.matches("No dreams recorded yet", items[2].text)
         assert.is_false(items[2].select_enabled)
-        assert.are.equal(2, #items)
+        assert.matches("Settings", items[3].text)
+        assert.are.equal(3, #items)
     end)
 
     it("shows the five most recent dreams and opens the correct record", function()
@@ -243,6 +244,20 @@ describe("Dream Diary UI controller", function()
             notification = widgetClass("notification"),
             confirm_box = widgetClass("confirm"),
             button_dialog = widgetClass("actions"),
+            settings = {
+                get = function(_, key)
+                    if key == "pin_mode" then return "off" end
+                    return false
+                end,
+            },
+            access = {
+                isUnlocked = function() return true end,
+                isHistoryLocked = function() return false end,
+                lock = function() end,
+                requires = function() return false end,
+            },
+            pin = {},
+            pin_dialog = { unlock = function() end },
             dashboard_class = dashboard_class,
             detail_class = detail_class,
             list_class = {},

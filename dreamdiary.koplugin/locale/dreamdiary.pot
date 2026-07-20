@@ -1,0 +1,502 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Dream Diary package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Dream Diary 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/leoborges/koreader-dream-diary/"
+"issues\n"
+"POT-Creation-Date: 2026-07-20 16:11-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: dreamdiary.koplugin/_meta.lua:4 dreamdiary.koplugin/main.lua:126
+#: dreamdiary.koplugin/ui/dashboard.lua:112
+#: dreamdiary.koplugin/ui/dashboard.lua:143
+msgid "Dream Diary"
+msgstr ""
+
+#: dreamdiary.koplugin/_meta.lua:5
+msgid ""
+"Capture and revisit dreams locally, privately, and without leaving KOReader."
+msgstr ""
+
+#: dreamdiary.koplugin/core/mood.lua:9
+msgid "Pleasant"
+msgstr ""
+
+#: dreamdiary.koplugin/core/mood.lua:10
+msgid "Calm"
+msgstr ""
+
+#: dreamdiary.koplugin/core/mood.lua:11
+msgid "Neutral"
+msgstr ""
+
+#: dreamdiary.koplugin/core/mood.lua:12
+msgid "Uneasy"
+msgstr ""
+
+#: dreamdiary.koplugin/core/mood.lua:13
+msgid "Disturbing"
+msgstr ""
+
+#: dreamdiary.koplugin/integration/dispatcher.lua:16
+msgid "Dream Diary: Dashboard"
+msgstr ""
+
+#: dreamdiary.koplugin/integration/dispatcher.lua:22
+msgid "Dream Diary: Add new"
+msgstr ""
+
+#: dreamdiary.koplugin/main.lua:65
+msgid ""
+"Dream Diary could not initialize local storage.\n"
+"\n"
+"Restart KOReader and check the log for details."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:69 dreamdiary.koplugin/ui/compose.lua:73
+#: dreamdiary.koplugin/ui/compose.lua:122
+msgid "Not set"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:69
+msgid "Title:"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:73
+#: dreamdiary.koplugin/ui/presentation.lua:62
+msgid "Mood:"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:89
+msgid "Dream title"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:91
+msgid "Optional title"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:98 dreamdiary.koplugin/ui/compose.lua:142
+#: dreamdiary.koplugin/ui/compose.lua:332
+#: dreamdiary.koplugin/ui/pin_dialog.lua:98
+#: dreamdiary.koplugin/ui/settings.lua:87
+#: dreamdiary.koplugin/ui/settings.lua:149
+msgid "Cancel"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:102
+msgid "Set title"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:146
+msgid "Mood on waking"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:172
+#: dreamdiary.koplugin/ui/presentation.lua:58
+msgid "Dream date:"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:188
+#: dreamdiary.koplugin/ui/settings.lua:110
+#: dreamdiary.koplugin/ui/settings.lua:251
+msgid "Dream date"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:189
+msgid "Set date"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:235
+msgid ""
+"Your changes were not saved.\n"
+"\n"
+"Your text is still here. Try again."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:237
+msgid ""
+"Your dream was not saved.\n"
+"\n"
+"Your text is still here. Try again."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:245
+msgid "Write something you remember before saving."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:247
+msgid ""
+"Your changes were not saved.\n"
+"\n"
+"Your text is still here. Check the fields and try again."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:249
+msgid ""
+"Your dream was not saved.\n"
+"\n"
+"Your text is still here. Check the fields and try again."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:258
+msgid "Dream saved."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:258
+msgid "Dream updated."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:287
+msgid ""
+"Discard your changes?\n"
+"\n"
+"Your edits will not be saved."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:289
+msgid ""
+"Discard this dream?\n"
+"\n"
+"Your text will not be saved."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:292
+msgid "Keep writing"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:293
+msgid "Discard changes"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:293
+msgid "Discard dream"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:323
+msgid "Change date"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:339
+msgid "Save changes"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:339
+msgid "Save dream"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:349
+msgid "Edit dream"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:349
+#: dreamdiary.koplugin/ui/dashboard.lua:30
+#: dreamdiary.koplugin/ui/dream_list.lua:49
+msgid "Record a dream"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:351
+msgid "Write whatever you remember…"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/controller.lua:114
+msgid "Dream Diary could not load the dashboard."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/controller.lua:148
+msgid "Dream Diary could not load the dream list."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/controller.lua:188
+msgid "This dream could not be opened for editing."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/controller.lua:209
+#: dreamdiary.koplugin/ui/controller.lua:243
+#: dreamdiary.koplugin/ui/controller.lua:271
+msgid "This dream could not be found."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/controller.lua:252
+#: dreamdiary.koplugin/ui/dream_detail.lua:33
+msgid "Edit"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/controller.lua:253
+#: dreamdiary.koplugin/ui/dream_detail.lua:41
+msgid "Delete"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/controller.lua:278
+msgid "Keep dream"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/controller.lua:279
+msgid "Delete dream"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/controller.lua:284
+msgid "The dream was not deleted. Try again."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/controller.lua:293
+msgid "Dream deleted."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/dashboard.lua:39
+msgid "Unlock dream history"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/dashboard.lua:44
+#: dreamdiary.koplugin/ui/dashboard.lua:60
+#: dreamdiary.koplugin/ui/dashboard.lua:98
+msgid "Settings"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/dashboard.lua:55
+#: dreamdiary.koplugin/ui/dream_list.lua:58
+msgid "No dreams recorded yet. Write down whatever you remember."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/dashboard.lua:68
+msgid "Recent dreams"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/dashboard.lua:92
+#: dreamdiary.koplugin/ui/dream_list.lua:94
+#: dreamdiary.koplugin/ui/dream_list.lua:129
+msgid "All dreams"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/pin_dialog.lua:36
+msgid "No digits entered"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/pin_dialog.lua:37
+#: dreamdiary.koplugin/ui/pin_dialog.lua:109
+#: dreamdiary.koplugin/ui/pin_dialog.lua:124
+#: dreamdiary.koplugin/ui/pin_dialog.lua:127
+msgid "Enter PIN"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/pin_dialog.lua:69
+msgid "PIN must contain 4 to 12 digits."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/pin_dialog.lua:89
+msgid "Clear"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/pin_dialog.lua:96
+#: dreamdiary.koplugin/ui/pin_dialog.lua:137
+msgid "Continue"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/pin_dialog.lua:110
+msgid "Unlock"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/pin_dialog.lua:123
+msgid "Too many attempts. Try again in %1 seconds."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/pin_dialog.lua:126
+msgid "Incorrect PIN."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/pin_dialog.lua:136
+msgid "Create PIN"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/pin_dialog.lua:142
+#: dreamdiary.koplugin/ui/pin_dialog.lua:148
+msgid "Confirm PIN"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/pin_dialog.lua:143
+msgid "Save PIN"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/pin_dialog.lua:147
+msgid "PINs do not match. Try again."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/presentation.lua:36
+msgid "Untitled dream"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/presentation.lua:53
+msgid "Dream"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/presentation.lua:59
+msgid "Recorded:"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/presentation.lua:71
+msgid "Delete this dream?"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/presentation.lua:75
+msgid "This cannot be undone."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:7 dreamdiary.koplugin/ui/settings.lua:20
+msgid "Off"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:7
+msgid "On"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:12
+msgid "Wake-up date"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:13
+msgid "Sleep date"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:14
+msgid "Record date"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:21
+msgid "History only"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:22
+msgid "Full protection"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:28
+msgid "Automatic"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:29
+msgid "English"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:30
+msgid "Português (Brasil)"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:116
+#: dreamdiary.koplugin/ui/settings.lua:257
+msgid "Night starts at"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:117
+msgid "This boundary is used to assign dreams to the sleep or wake-up date."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:120
+msgid "Set time"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:132
+msgid "A secure PIN could not be created on this device."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:133
+msgid "The PIN could not be saved."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:146
+msgid ""
+"PIN protects access inside KOReader. It does not encrypt your dream database "
+"or backups.\n"
+"\n"
+"Someone with direct access to the device files may still read your dreams."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:150
+msgid "I understand"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:173
+#: dreamdiary.koplugin/ui/settings.lua:212
+msgid "Enter current PIN"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:193
+msgid "No PIN gate"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:194
+msgid "Recording stays instant; saved dreams are protected"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:195
+msgid "The PIN is also required before recording"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:202
+#: dreamdiary.koplugin/ui/settings.lua:262
+msgid "PIN protection"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:236
+#: dreamdiary.koplugin/ui/settings.lua:277
+msgid "Language"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:242
+msgid "Capture fields"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:244
+msgid "Show Title"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:248
+msgid "Show Mood"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:253
+msgid "Date assignment"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:260
+msgid "Privacy"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:266
+msgid "Change PIN"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:266
+msgid "Set PIN"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:270
+msgid "About PIN protection"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:272
+msgid ""
+"The PIN is a privacy barrier inside KOReader. It does not encrypt the SQLite "
+"database or backups.\n"
+"\n"
+"History only keeps recording instant and protects saved dreams. Full "
+"protection also asks for the PIN before recording."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:279
+msgid "Interface language"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:298
+#: dreamdiary.koplugin/ui/settings.lua:313
+msgid "Dream Diary settings"
+msgstr ""

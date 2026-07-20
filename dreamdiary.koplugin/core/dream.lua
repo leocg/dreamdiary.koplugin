@@ -10,11 +10,20 @@ function Dream:new(options)
 
     local instance = {
         repository = options.repository,
+        settings = options.settings,
         clock = options.clock or os.time,
         date_mode = options.date_mode or DreamDate.DEFAULT_MODE,
         night_start = options.night_start or DreamDate.DEFAULT_NIGHT_START_MINUTES,
     }
     return setmetatable(instance, self)
+end
+
+function Dream:dateMode()
+    return self.settings and self.settings:get("date_mode") or self.date_mode
+end
+
+function Dream:nightStart()
+    return self.settings and self.settings:get("night_start") or self.night_start
 end
 
 local function normalizeOptionalFields(input)
@@ -67,8 +76,8 @@ function Dream:create(input)
     else
         dream_date, date_basis = DreamDate.calculate(
             recorded_at,
-            input.date_mode or self.date_mode,
-            input.night_start or self.night_start
+            input.date_mode or self:dateMode(),
+            input.night_start or self:nightStart()
         )
         if not dream_date then
             return nil, date_basis
@@ -92,7 +101,7 @@ function Dream:defaultDate(recorded_at)
     if not timestamp then
         return nil, timestamp_error
     end
-    return DreamDate.calculate(timestamp, self.date_mode, self.night_start)
+    return DreamDate.calculate(timestamp, self:dateMode(), self:nightStart())
 end
 
 function Dream:list(options)

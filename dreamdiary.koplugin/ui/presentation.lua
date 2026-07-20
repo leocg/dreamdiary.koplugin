@@ -1,5 +1,6 @@
-local _ = require("gettext")
+local _ = require("i18n")
 local util = require("util")
+local Mood = require("core/mood")
 
 local Presentation = {}
 
@@ -58,7 +59,7 @@ function Presentation.detailText(dream)
         _("Recorded:") .. " " .. os.date("%Y-%m-%d %H:%M", dream.recorded_at),
     }
     if cleanText(dream.mood) ~= "" then
-        table.insert(lines, _("Mood:") .. " " .. dream.mood)
+        table.insert(lines, _("Mood:") .. " " .. Mood.label(dream.mood))
     end
     table.insert(lines, "")
     table.insert(lines, dream.body)
