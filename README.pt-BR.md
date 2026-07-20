@@ -4,11 +4,11 @@
 
 Dream Diary é um diário de sonhos local e offline-first para KOReader. O objetivo principal é simples: permitir que você acorde, abra uma ação e comece a escrever antes que o sonho desapareça.
 
-> Estado do desenvolvimento: a v0.1 está em desenvolvimento ativo. O DD-P05 adiciona preferências persistentes, Title e Mood opcionais, atribuição de data configurável, localização runtime em inglês/português brasileiro e os três modos de proteção por PIN. O aceite manual em dispositivo ainda está pendente.
+> Estado do desenvolvimento: o escopo funcional da v0.1 está completo e validado no emulador do KOReader. Empacotamento e QA automatizado estão concluídos; o aceite no dispositivo físico ainda é obrigatório antes da publicação da v0.1.0.
 
 O plugin fica fixado diretamente no menu **Tools** do KOReader, depois do BookOrbit quando ele estiver instalado ou depois do Calibre nos demais casos. Não é necessário abrir `Mais ferramentas`.
 
-## Funcionalidades planejadas para a v0.1
+## Funcionalidades da v0.1
 
 - Captura rápida em tela cheia, com o corpo do sonho recebendo o foco primeiro. *(Implementada no DD-P03.)*
 - Armazenamento local em SQLite, sem conta, telemetria ou requests de rede no runtime.
@@ -16,13 +16,17 @@ O plugin fica fixado diretamente no menu **Tools** do KOReader, depois do BookOr
 - Campos Title e Mood opcionais, desligados por padrão. *(Implementados no DD-P05.)*
 - Três modos de data: dia de acordar, dia de dormir ou data do registro. *(Implementados no DD-P05.)*
 - Inglês e português brasileiro, com detecção automática e fallback em inglês. *(Implementados no DD-P05.)*
-- Menu do KOReader, ações para gesto/teclado e Quick Action do SimpleUI.
+- Menu do KOReader, ações para gesto/teclado e Quick Action do SimpleUI. *(Validado no DD-P06, incluindo inicialização sem SimpleUI.)*
 - Proteção opcional por PIN com três níveis. *(Implementada no DD-P05.)*
   - **Desativado:** sem PIN.
   - **Somente histórico:** registrar continua imediato; sonhos salvos e histórico exigem o PIN.
   - **Proteção completa:** o PIN também é exigido antes de registrar.
 
-## Privacidade sem atrapalhar a captura
+## Capturas de tela
+
+Capturas do Paperwhite físico serão adicionadas no gate da release. Capturas do emulador não são apresentadas como evidência de refresh e-ink, comportamento do toque ou tipografia final no dispositivo.
+
+## Privacidade e PIN
 
 No modo **Somente histórico**, `Registrar sonho` nunca terá gate de PIN. Enquanto bloqueado, o dashboard não mostrará títulos, humores, excertos ou registros recentes; oferecerá somente a captura e uma ação neutra para desbloquear o histórico.
 
@@ -34,6 +38,44 @@ O primeiro alvo de release é o Kindle Paperwhite 12 Signature com KOReader v202
 
 O emulador do KOReader valida layout e lógica, não refresh e-ink, toque físico, energia, KUAL, MTP ou firmware do Kindle. A v0.1.0 somente será publicada depois de teste em um Paperwhite físico.
 
+## Instalação
+
+Ainda não existe release publicada para usuários finais. Para um release candidate ou futuro download da v0.1.0:
+
+1. Extraia `koreader-dream-diary-v0.1.0.zip`.
+2. Copie o diretório resultante `dreamdiary.koplugin` para a pasta `plugins` do KOReader.
+3. Confirme que o caminho final é `<KOReader>/plugins/dreamdiary.koplugin/main.lua`, sem uma pasta extra intermediária.
+4. Reinicie o KOReader. O Dream Diary deve aparecer diretamente em **Tools**.
+
+A atualização preserva `dreamdiary.sqlite3` e `dreamdiary_settings.lua`, pois os dados do usuário ficam fora da pasta do plugin. Faça backup dos dois arquivos antes de substituir o plugin.
+
+## Uso
+
+Abra **Tools → Dream Diary** para acessar o dashboard. `Registrar um sonho` abre o editor com o corpo em foco. Registros recentes abrem diretamente; `Todos os sonhos` mostra o histórico paginado completo.
+
+Duas ações gerais do KOReader ficam disponíveis para gestos e ações de sistema do SimpleUI: `Dream Diary: Dashboard` e `Dream Diary: Add new`. A segunda ignora o dashboard para oferecer o fluxo de captura mais curto.
+
+Abra `Configurações` no final do dashboard para ajustar Title e Mood opcionais, atribuição da data, início da noite, proteção por PIN e idioma da interface.
+
+## Backup e restauração
+
+O Dream Diary armazena os dados no diretório de dados do KOReader:
+
+- `dreamdiary.sqlite3`: sonhos e versão do schema;
+- `dreamdiary_settings.lua`: preferências e registro derivado do PIN.
+
+No Kindle, normalmente é o próprio diretório do KOReader, geralmente `/mnt/us/koreader/`. O local exato acompanha o diretório de dados usado pelo KOReader.
+
+Para um backup manual consistente, encerre completamente o KOReader antes de copiar os dois arquivos. Para restaurar, encerre o KOReader, substitua os dois arquivos no mesmo diretório de dados e reinicie. O PIN protege somente a interface do plugin: o banco e suas cópias de backup não são criptografados.
+
+## Solução de problemas
+
+- **Plugin não aparece:** confirme que o caminho termina em `plugins/dreamdiary.koplugin/main.lua`, reinicie o KOReader e verifique o gerenciamento de plugins.
+- **Teclado virtual oculto no macOS:** ative **Configurações do KOReader → Teclado → Mostrar teclado virtual** ou use **Shift + Home** com um campo de texto em foco.
+- **Idioma inesperado:** selecione Automático, English ou Português (Brasil) nas configurações do Dream Diary. Automático acompanha uma localidade portuguesa do KOReader e usa inglês nos demais casos.
+- **Erro de inicialização ou armazenamento:** mantenha os arquivos de dados intactos, reinicie o KOReader e examine `crash.log` no diretório de dados antes de restaurar um backup.
+- **PIN esquecido:** a v0.1 não possui recuperação dentro do plugin. Substituir `dreamdiary_settings.lua` por um backup conhecido restaura as configurações; apagá-lo redefine preferências e PIN, mas não apaga `dreamdiary.sqlite3`.
+
 ## Ambiente de desenvolvimento
 
 Este repositório foi preparado para testes com um checkout separado do KOReader. Crie um symlink do diretório de plugins de desenvolvimento do KOReader para este repositório:
@@ -43,11 +85,7 @@ ln -s /caminho/koreader-dream-diary/dreamdiary.koplugin \
   /caminho/koreader/.koreader-dev/plugins/dreamdiary.koplugin
 ```
 
-Depois reinicie o KOReader ou o emulador. Selecione **Dream Diary** diretamente no primeiro bloco do menu Tools para abrir o dashboard. `Record a dream` é a primeira ação e recebe o maior destaque; ela abre o editor em tela cheia com o teclado pronto. Registros recentes podem ser abertos diretamente, enquanto `All dreams` oferece o histórico completo e paginado.
-
-Duas ações gerais do KOReader ficam disponíveis para gestos e ações de sistema do SimpleUI: `Dream Diary: Dashboard` abre o dashboard, enquanto `Dream Diary: Add new` o ignora e abre a captura diretamente.
-
-Abra `Configurações` no final do dashboard do Diário de Sonhos para configurar campos opcionais, atribuição da data do sonho, início da noite, proteção por PIN e idioma. Title e Mood não adicionam nenhum controle ao registro enquanto estiverem desligados. Quando ativados, aparecem como ações nativas secundárias, enquanto o corpo do sonho mantém o foco inicial do teclado.
+Depois reinicie o KOReader ou o emulador. As duas ações do Dispatcher e toda a interface funcionam sem o SimpleUI; o SimpleUI apenas consome as ações gerais opcionais.
 
 O emulador SDL do macOS identifica o teclado do computador como teclado físico, então o KOReader oculta o teclado virtual por padrão. Para testar o teclado na tela, ative **Configurações do KOReader → Teclado → Mostrar teclado virtual**; com um campo de texto em foco, **Shift + Home** também o alterna temporariamente. Um teste no Kindle físico continua obrigatório antes da release para validar toque real, atualização e-ink e comportamento do teclado no dispositivo.
 
@@ -61,10 +99,6 @@ cd /caminho/para/koreader
 No macOS, o GNU `getopt` precisa vir antes de `/usr/bin/getopt` no `PATH`, conforme exigido pelo runner do KOReader.
 
 Planejamento e guias internos ficam intencionalmente em `_private/`, pasta ignorada pelo Git e nunca incluída nos pacotes de release.
-
-## Instalação
-
-Ainda não existe release para usuários finais. Quando a v0.1.0 estiver disponível, a instalação consistirá em copiar `dreamdiary.koplugin` para a pasta `plugins` do KOReader e reiniciar o aplicativo.
 
 ## Traduções
 

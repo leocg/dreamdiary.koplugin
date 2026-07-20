@@ -34,6 +34,8 @@ The project follows [Semantic Versioning](https://semver.org/).
 - Salted PBKDF2 PIN derivation, persistent progressive throttling, and session relocking.
 - Off, History only, and Full protection modes, including a non-querying locked dashboard in History only.
 - Native Dream Diary settings, numeric PIN keypad, PIN limitation warning, and automated preference/security/i18n coverage.
+- DD-P06 validation of the shared Dispatcher contract used by gestures and SimpleUI Quick Actions.
+- Isolated Reader and File Manager startup verification with Dream Diary installed and SimpleUI absent.
 
 ### Changed
 

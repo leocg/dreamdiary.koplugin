@@ -4,11 +4,11 @@
 
 Dream Diary is a local, offline-first dream journal for KOReader. Its main goal is simple: let you wake up, open one action, and start writing before the dream fades.
 
-> Development status: v0.1 is under active development. DD-P05 adds persistent preferences, optional Title and Mood, configurable date assignment, English/Brazilian Portuguese runtime localization, and the three PIN protection modes. Device-level manual acceptance is still pending.
+> Development status: the v0.1 feature scope is complete and validated in the KOReader emulator. Packaging and automated QA are complete; physical-device acceptance is still required before publishing v0.1.0.
 
 The plugin is pinned directly in KOReader's **Tools** menu, after BookOrbit when it is installed or after Calibre otherwise. Opening `More tools` is not required.
 
-## Planned v0.1 features
+## v0.1 features
 
 - Fast, full-screen dream capture with the body focused first. *(Implemented in DD-P03.)*
 - Local SQLite storage with no account, telemetry, or runtime network requests.
@@ -16,13 +16,17 @@ The plugin is pinned directly in KOReader's **Tools** menu, after BookOrbit when
 - Optional Title and Mood fields, disabled by default. *(Implemented in DD-P05.)*
 - Three dream-date modes: wake-up date, sleep date, or record date. *(Implemented in DD-P05.)*
 - English and Brazilian Portuguese, with automatic language detection and English fallback. *(Implemented in DD-P05.)*
-- KOReader menu, gesture/keyboard actions, and SimpleUI Quick Action support.
+- KOReader menu, gesture/keyboard actions, and SimpleUI Quick Action support. *(Validated in DD-P06, including startup without SimpleUI.)*
 - Optional PIN protection with three levels. *(Implemented in DD-P05.)*
   - **Off:** no PIN.
   - **History only:** recording stays instant; saved dreams and history require the PIN.
   - **Full protection:** the PIN is also required before recording.
 
-## Capture-first privacy
+## Screenshots
+
+Physical Paperwhite screenshots will be added at the release gate. Emulator captures are intentionally not presented as evidence of e-ink refresh, touch behavior, or final device typography.
+
+## Privacy and PIN
 
 In **History only** mode, `Record a dream` never has a PIN gate. A locked dashboard will not show titles, moods, excerpts, or recent entries; it will only offer recording and a neutral action to unlock the history.
 
@@ -34,6 +38,44 @@ The first release target is a Kindle Paperwhite 12 Signature running KOReader v2
 
 The KOReader emulator validates layout and logic, not e-ink refresh, physical touch, power management, KUAL, MTP, or Kindle firmware behavior. A physical Paperwhite test is required before v0.1.0 is released.
 
+## Installation
+
+There is no published end-user release yet. For a release candidate or future v0.1.0 download:
+
+1. Extract `koreader-dream-diary-v0.1.0.zip`.
+2. Copy the resulting `dreamdiary.koplugin` directory into KOReader's `plugins` directory.
+3. Confirm the final path is `<KOReader>/plugins/dreamdiary.koplugin/main.lua`, without an extra nested directory.
+4. Restart KOReader. Dream Diary should appear directly in **Tools**.
+
+Upgrading preserves `dreamdiary.sqlite3` and `dreamdiary_settings.lua`, because user data is stored outside the plugin directory. Back up both files before replacing the plugin.
+
+## Usage
+
+Open **Tools → Dream Diary** for the dashboard. `Record a dream` opens the editor with the body focused first. Recent entries open directly; `All dreams` shows the complete paginated history.
+
+Two general KOReader actions are available for gestures and SimpleUI system actions: `Dream Diary: Dashboard` and `Dream Diary: Add new`. The second action bypasses the dashboard for the shortest capture flow.
+
+Open `Settings` at the bottom of the dashboard to configure optional Title and Mood fields, date assignment, the night boundary, PIN protection, and interface language.
+
+## Backup and restore
+
+Dream Diary stores data in KOReader's data directory:
+
+- `dreamdiary.sqlite3`: dreams and schema version;
+- `dreamdiary_settings.lua`: preferences and the derived PIN record.
+
+On Kindle this is normally the KOReader directory, commonly `/mnt/us/koreader/`. The exact location follows KOReader's own data directory.
+
+For a consistent manual backup, fully exit KOReader before copying both files. To restore, exit KOReader, replace both files in the same data directory, and then restart. The PIN protects only the plugin interface: the database and backup copies are not encrypted.
+
+## Troubleshooting
+
+- **Plugin is missing:** confirm the path ends in `plugins/dreamdiary.koplugin/main.lua`, then restart KOReader and check plugin management.
+- **Virtual keyboard is hidden on macOS:** enable **KOReader Settings → Keyboard → Show virtual keyboard** or use **Shift + Home** while a text field is focused.
+- **Unexpected language:** select Automatic, English, or Português (Brasil) in Dream Diary settings. Automatic follows a Portuguese KOReader locale and otherwise uses English.
+- **Startup or storage error:** keep the database files untouched, restart KOReader, and inspect `crash.log` in KOReader's data directory before restoring a backup.
+- **Forgotten PIN:** v0.1 has no recovery mechanism inside the plugin. Replacing `dreamdiary_settings.lua` with a known backup restores its settings; deleting it resets preferences and PIN but does not delete `dreamdiary.sqlite3`.
+
 ## Development setup
 
 This repository is designed to be tested against a separate KOReader checkout. Create a symlink from KOReader's development plugin directory to this repository:
@@ -43,11 +85,7 @@ ln -s /path/to/koreader-dream-diary/dreamdiary.koplugin \
   /path/to/koreader/.koreader-dev/plugins/dreamdiary.koplugin
 ```
 
-Then restart KOReader or its emulator. Select **Dream Diary** directly from the first section of the Tools menu to open the dashboard. `Record a dream` is the first and boldest action; it opens the full-screen editor with the keyboard ready. Recent entries can be opened directly, while `All dreams` provides the complete paginated history.
-
-Two general KOReader actions are available for gestures and SimpleUI system actions: `Dream Diary: Dashboard` opens the dashboard, while `Dream Diary: Add new` bypasses it and opens capture directly.
-
-Open `Settings` at the bottom of the Dream Diary dashboard to configure optional fields, dream-date assignment, the night boundary, PIN protection, and language. Title and Mood add no controls to capture while disabled. When enabled, they appear as secondary native actions while the dream body keeps the initial keyboard focus.
+Then restart KOReader or its emulator. The two Dispatcher actions and the complete interface are available without SimpleUI; SimpleUI only consumes the optional general actions.
 
 The macOS SDL emulator identifies the host keyboard as a physical keyboard, so KOReader hides its virtual keyboard by default. To test the on-screen keyboard, enable **KOReader Settings → Keyboard → Show virtual keyboard**; while a text field is focused, **Shift + Home** also toggles it temporarily. A physical Kindle test is still required for real touch, e-ink refresh, and device keyboard behavior before release.
 
@@ -61,10 +99,6 @@ cd /path/to/koreader
 On macOS, make sure GNU `getopt` is ahead of `/usr/bin/getopt` in `PATH`, as required by KOReader's test runner.
 
 Project planning and internal development guides are intentionally kept in a gitignored `_private/` directory and are never packaged in releases.
-
-## Installation
-
-There is no end-user release yet. Once v0.1.0 is available, installation will consist of copying `dreamdiary.koplugin` into KOReader's `plugins` directory and restarting KOReader.
 
 ## Translations
 
