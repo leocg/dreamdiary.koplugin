@@ -93,6 +93,13 @@ local function harness(dreams, options)
                     self.keyboard_visible = not visible
                 end
                 self.keyboard_shown = self.keyboard_visible
+                for _, row in ipairs(self.options.buttons or {}) do
+                    for _, definition in ipairs(row) do
+                        if definition.id and buttons[definition.id] then
+                            buttons[definition.id].text = definition.text
+                        end
+                    end
+                end
             end
             function dialog:reinit()
                 self.reinitialized = true
@@ -197,6 +204,7 @@ describe("Dream capture", function()
         assert.is_true(dialog.keyboard_visible)
         local title_button = dialog.button_table:getButtonById("dream_title")
         assert.matches("Casa azul", title_button.text)
+        assert.matches("Casa azul", dialog.options.buttons[1][1].text)
         assert.are.equal(400, title_button.set_width)
         assert.is_true(title_button.refreshed)
 
@@ -207,6 +215,7 @@ describe("Dream capture", function()
         assert.is_true(dialog.keyboard_visible)
         local mood_button = dialog.button_table:getButtonById("dream_mood")
         assert.matches("Calm", mood_button.text)
+        assert.matches("Calm", dialog.options.buttons[2][1].text)
         assert.are.equal(400, mood_button.set_width)
         assert.is_true(mood_button.refreshed)
     end)

@@ -75,6 +75,9 @@ function Compose:moodButtonLabel()
 end
 
 function Compose:updateFieldButton(id, text)
+    if self.field_buttons and self.field_buttons[id] then
+        self.field_buttons[id].text = text
+    end
     if self.dialog and self.dialog.button_table then
         local button = self.dialog.button_table:getButtonById(id)
         if button then
@@ -414,19 +417,24 @@ function Compose:show()
     end
 
     local field_rows = {}
+    self.field_buttons = {}
     if self:isEnabled("title_enabled") then
-        table.insert(field_rows, { {
+        local title_button = {
             text = self:titleButtonLabel(),
             id = "dream_title",
             callback = function() self:showTitleEditor() end,
-        } })
+        }
+        self.field_buttons.dream_title = title_button
+        table.insert(field_rows, { title_button })
     end
     if self:isEnabled("mood_enabled") then
-        table.insert(field_rows, { {
+        local mood_button = {
             text = self:moodButtonLabel(),
             id = "dream_mood",
             callback = function() self:showMoodPicker() end,
-        } })
+        }
+        self.field_buttons.dream_mood = mood_button
+        table.insert(field_rows, { mood_button })
     end
     table.insert(field_rows, {
         {
@@ -444,6 +452,7 @@ function Compose:show()
             self:toggleKeyboard()
         end,
     }
+    self.field_buttons.keyboard = self.keyboard_button
     table.insert(field_rows, { self.keyboard_button })
     table.insert(field_rows, {
         {

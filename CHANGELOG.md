@@ -45,3 +45,7 @@ The project follows [Semantic Versioning](https://semver.org/).
 - Selecting Dream Diary now opens the dashboard; the general record action still opens capture directly.
 - Long-press actions now work from both dashboard recents and the complete history through explicit item hold callbacks.
 - Capture now suspends its keyboard before opening Title, Mood, date, confirmation, or validation overlays and restores the user's previous keyboard state after they close.
+
+### Fixed
+
+- Title and Mood labels now retain their updated values when restoring the keyboard rebuilds the capture editor.
