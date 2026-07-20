@@ -4,7 +4,9 @@
 
 Dream Diary is a local, offline-first dream journal for KOReader. Its main goal is simple: let you wake up, open one action, and start writing before the dream fades.
 
-> Development status: v0.1 is under active development. The current DD-P01 scaffold can be loaded by KOReader, but dream capture and storage are not implemented yet.
+> Development status: v0.1 is under active development. DD-P02 now provides the tested local database, migrations, CRUD domain API, and dream-date rules. Capture and history screens are not implemented yet.
+
+The plugin is pinned directly in KOReader's **Tools** menu, after BookOrbit when it is installed or after Calibre otherwise. Opening `More tools` is not required.
 
 ## Planned v0.1 features
 
@@ -41,7 +43,16 @@ ln -s /path/to/koreader-dream-diary/dreamdiary.koplugin \
   /path/to/koreader/.koreader-dev/plugins/dreamdiary.koplugin
 ```
 
-Then restart KOReader or its emulator. During DD-P01, selecting **Dream Diary** from the Tools menu displays a scaffold confirmation message.
+Then restart KOReader or its emulator. During DD-P02, select **Dream Diary** directly from the first section of the Tools menu. A confirmation message reports that local dream storage is ready.
+
+Run the automated suite through the KOReader checkout so it uses the same LuaJIT and SQLite library as the plugin:
+
+```sh
+cd /path/to/koreader
+./kodev test --busted front /path/to/koreader-dream-diary/spec
+```
+
+On macOS, make sure GNU `getopt` is ahead of `/usr/bin/getopt` in `PATH`, as required by KOReader's test runner.
 
 Project planning and internal development guides are intentionally kept in a gitignored `_private/` directory and are never packaged in releases.
 

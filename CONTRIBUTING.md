@@ -10,6 +10,15 @@ Dream Diary is in early v0.1 development. Please discuss large product or storag
 4. Run Lua syntax checks before opening the emulator.
 5. Test in both File Manager and Reader contexts.
 
+Run the project specs through KOReader's own test environment:
+
+```sh
+cd /path/to/koreader
+./kodev test --busted front /path/to/koreader-dream-diary/spec
+```
+
+SQLite specs intentionally share one test file because KOReader's lazy Busted loader must not recreate the same FFI metatype in isolated file environments.
+
 The current development checkout used by the maintainer is intentionally separate from this repository. Do not commit emulator state, personal dreams, databases, API keys, or internal `_private/` documents.
 
 ## Product constraints
