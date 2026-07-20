@@ -4,13 +4,13 @@
 
 Dream Diary is a local, offline-first dream journal for KOReader. Its main goal is simple: let you wake up, open one action, and start writing before the dream fades.
 
-> Development status: v0.1 is under active development. DD-P02 now provides the tested local database, migrations, CRUD domain API, and dream-date rules. Capture and history screens are not implemented yet.
+> Development status: v0.1 is under active development. DD-P03 adds tested full-screen dream capture with immediate keyboard focus, safe cancellation, and draft-preserving error handling. The dashboard and history screens are not implemented yet.
 
 The plugin is pinned directly in KOReader's **Tools** menu, after BookOrbit when it is installed or after Calibre otherwise. Opening `More tools` is not required.
 
 ## Planned v0.1 features
 
-- Fast, full-screen dream capture with the body focused first.
+- Fast, full-screen dream capture with the body focused first. *(Implemented in DD-P03.)*
 - Local SQLite storage with no account, telemetry, or runtime network requests.
 - Dashboard, paginated history, dream details, editing, and confirmed deletion.
 - Optional Title and Mood fields, disabled by default.
@@ -43,7 +43,9 @@ ln -s /path/to/koreader-dream-diary/dreamdiary.koplugin \
   /path/to/koreader/.koreader-dev/plugins/dreamdiary.koplugin
 ```
 
-Then restart KOReader or its emulator. During DD-P02, select **Dream Diary** directly from the first section of the Tools menu. A confirmation message reports that local dream storage is ready.
+Then restart KOReader or its emulator. Select **Dream Diary** directly from the first section of the Tools menu; the full-screen editor opens immediately with the keyboard ready. Saving writes the dream to the local database and gives brief confirmation.
+
+DD-P03 also registers `Dream Diary: Record a dream` as a general KOReader action. Gesture and SimpleUI integration will be validated in a later development phase.
 
 Run the automated suite through the KOReader checkout so it uses the same LuaJIT and SQLite library as the plugin:
 

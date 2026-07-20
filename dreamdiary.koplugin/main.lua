@@ -7,7 +7,9 @@ local _ = require("gettext")
 
 local Database = require("storage/database")
 local Dream = require("core/dream")
+local DispatcherIntegration = require("integration/dispatcher")
 local MenuOrder = require("integration/menu_order")
+local Compose = require("ui/compose")
 
 local DreamDiary = WidgetContainer:extend {
     name = "dreamdiary",
@@ -16,6 +18,7 @@ local DreamDiary = WidgetContainer:extend {
 
 function DreamDiary:init()
     MenuOrder.install()
+    self:onDispatcherRegisterActions()
 
     local ok, repository_or_error = pcall(Database.new, Database, {
         path = DataStorage:getDataDir() .. "/dreamdiary.sqlite3",
@@ -33,12 +36,32 @@ end
 
 function DreamDiary:showDevelopmentNotice()
     UIManager:show(InfoMessage:new {
-        text = self.storage_error and _([[Dream Diary could not initialize local storage.
+        text = _([[Dream Diary could not initialize local storage.
 
-Restart KOReader and check the log for details.]]) or _([[Dream storage is ready.
-
-Dream capture will be added in DD-P03.]]),
+Restart KOReader and check the log for details.]]),
     })
+end
+
+function DreamDiary:onDispatcherRegisterActions()
+    DispatcherIntegration.register()
+end
+
+function DreamDiary:showCompose()
+    if self.storage_error or not self.dreams then
+        self:showDevelopmentNotice()
+        return false
+    end
+
+    if not self.compose then
+        self.compose = Compose:new({ dreams = self.dreams })
+    end
+    self.compose:show()
+    return true
+end
+
+function DreamDiary:onDreamDiaryRecordDream()
+    self:showCompose()
+    return true
 end
 
 function DreamDiary:addToMainMenu(menu_items)
@@ -46,7 +69,7 @@ function DreamDiary:addToMainMenu(menu_items)
         text = _("Dream Diary"),
         sorting_hint = "tools",
         callback = function()
-            self:showDevelopmentNotice()
+            self:showCompose()
         end,
     }
 end
