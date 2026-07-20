@@ -4,7 +4,7 @@
 
 Dream Diary é um diário de sonhos local e offline-first para KOReader. O objetivo principal é simples: permitir que você acorde, abra uma ação e comece a escrever antes que o sonho desapareça.
 
-> Estado do desenvolvimento: o escopo funcional da v0.1 está completo e validado no emulador do KOReader. Empacotamento e QA automatizado estão concluídos; o aceite no dispositivo físico ainda é obrigatório antes da publicação da v0.1.0.
+> Estado da release: a v0.1.0 está concluída. O QA automatizado passou no emulador do KOReader, e o fluxo da release foi aceito no Paperwhite alvo depois dos testes físicos de teclado, toque, persistência, privacidade e integrações.
 
 O plugin fica fixado diretamente no menu **Tools** do KOReader, depois do BookOrbit quando ele estiver instalado ou depois do Calibre nos demais casos. Não é necessário abrir `Mais ferramentas`.
 
@@ -24,7 +24,7 @@ O plugin fica fixado diretamente no menu **Tools** do KOReader, depois do BookOr
 
 ## Capturas de tela
 
-Capturas do Paperwhite físico serão adicionadas no gate da release. Capturas do emulador não são apresentadas como evidência de refresh e-ink, comportamento do toque ou tipografia final no dispositivo.
+A validação física foi concluída em um Paperwhite usando dados fictícios. Capturas públicas não acompanham a v0.1.0; elas serão adicionadas somente a partir de uma sessão sanitizada que não possa expor conteúdo privado do diário. Capturas do emulador não são apresentadas como evidência de refresh e-ink, comportamento do toque ou tipografia final no dispositivo.
 
 ## Privacidade e PIN
 
@@ -34,13 +34,13 @@ O PIN é uma barreira de privacidade dentro do KOReader. Ele não criptografa o 
 
 ## Compatibilidade
 
-O primeiro alvo de release é o Kindle Paperwhite 12 Signature com KOReader v2026.03 ou versão posterior compatível. A implementação evitará verificações específicas do modelo para permitir futura expansão a outros dispositivos Kindle, Kobo, PocketBook, Android e desktop depois de testes reais.
+O primeiro alvo de release é o Kindle Paperwhite 12 Signature com KOReader v2026.03 ou versão posterior compatível. A v0.1.0 concluiu o aceite físico no Paperwhite alvo. A implementação evita verificações específicas do modelo para permitir futura expansão a outros dispositivos Kindle, Kobo, PocketBook, Android e desktop depois de testes reais.
 
-O emulador do KOReader valida layout e lógica, não refresh e-ink, toque físico, energia, KUAL, MTP ou firmware do Kindle. A v0.1.0 somente será publicada depois de teste em um Paperwhite físico.
+O emulador do KOReader valida layout e lógica, não refresh e-ink, toque físico, energia, KUAL, MTP ou firmware do Kindle. Essas verificações físicas foram concluídas para a v0.1.0 no Paperwhite alvo; outros modelos permanecem não validados até serem testados.
 
 ## Instalação
 
-Ainda não existe release publicada para usuários finais. Para um release candidate ou futuro download da v0.1.0:
+Para o pacote da release v0.1.0:
 
 1. Extraia `koreader-dream-diary-v0.1.0.zip`.
 2. Copie o diretório resultante `dreamdiary.koplugin` para a pasta `plugins` do KOReader.
@@ -89,7 +89,7 @@ ln -s /caminho/koreader-dream-diary/dreamdiary.koplugin \
 
 Depois reinicie o KOReader ou o emulador. As duas ações do Dispatcher e toda a interface funcionam sem o SimpleUI; o SimpleUI apenas consome as ações gerais opcionais.
 
-O emulador SDL do macOS identifica o teclado do computador como teclado físico, então o KOReader oculta o teclado virtual por padrão. Para testar o teclado na tela, ative **Configurações do KOReader → Teclado → Mostrar teclado virtual**; com um campo de texto em foco, **Shift + Home** também o alterna temporariamente. Um teste no Kindle físico continua obrigatório antes da release para validar toque real, atualização e-ink e comportamento do teclado no dispositivo.
+O emulador SDL do macOS identifica o teclado do computador como teclado físico, então o KOReader oculta o teclado virtual por padrão. Para testar o teclado na tela, ative **Configurações do KOReader → Teclado → Mostrar teclado virtual**; com um campo de texto em foco, **Shift + Home** também o alterna temporariamente. O fluxo da v0.1.0 também foi verificado em um Paperwhite físico; futuras alterações de interface devem repetir essa validação no dispositivo.
 
 Execute a suíte automatizada pelo checkout do KOReader para usar o mesmo LuaJIT e a mesma biblioteca SQLite do plugin:
 

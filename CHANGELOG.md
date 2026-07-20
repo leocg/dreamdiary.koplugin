@@ -6,6 +6,8 @@ The project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.1.0 - 2026-07-20
+
 ### Added
 
 - DD-P01 project scaffold.

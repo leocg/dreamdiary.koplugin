@@ -4,7 +4,7 @@
 
 Dream Diary is a local, offline-first dream journal for KOReader. Its main goal is simple: let you wake up, open one action, and start writing before the dream fades.
 
-> Development status: the v0.1 feature scope is complete and validated in the KOReader emulator. Packaging and automated QA are complete; physical-device acceptance is still required before publishing v0.1.0.
+> Release status: v0.1.0 is complete. Automated QA passed in the KOReader emulator, and the release flow was accepted on the target Paperwhite after physical keyboard, touch, persistence, privacy, and integration testing.
 
 The plugin is pinned directly in KOReader's **Tools** menu, after BookOrbit when it is installed or after Calibre otherwise. Opening `More tools` is not required.
 
@@ -24,7 +24,7 @@ The plugin is pinned directly in KOReader's **Tools** menu, after BookOrbit when
 
 ## Screenshots
 
-Physical Paperwhite screenshots will be added at the release gate. Emulator captures are intentionally not presented as evidence of e-ink refresh, touch behavior, or final device typography.
+Physical validation was completed on a Paperwhite using fictional data. Public screenshots are not bundled with v0.1.0; they will only be added from a sanitized fixture session that cannot expose private journal content. Emulator captures are intentionally not presented as evidence of e-ink refresh, touch behavior, or final device typography.
 
 ## Privacy and PIN
 
@@ -34,13 +34,13 @@ PIN protection is a privacy barrier inside KOReader. It does not encrypt the SQL
 
 ## Compatibility
 
-The first release target is a Kindle Paperwhite 12 Signature running KOReader v2026.03 or a compatible newer version. The implementation will avoid device-specific checks so support can expand to other Kindle, Kobo, PocketBook, Android, and desktop devices after real testing.
+The first release target is a Kindle Paperwhite 12 Signature running KOReader v2026.03 or a compatible newer version. v0.1.0 completed physical acceptance on the target Paperwhite. The implementation avoids device-specific checks so support can expand to other Kindle, Kobo, PocketBook, Android, and desktop devices after real testing.
 
-The KOReader emulator validates layout and logic, not e-ink refresh, physical touch, power management, KUAL, MTP, or Kindle firmware behavior. A physical Paperwhite test is required before v0.1.0 is released.
+The KOReader emulator validates layout and logic, not e-ink refresh, physical touch, power management, KUAL, MTP, or Kindle firmware behavior. These physical checks were completed for v0.1.0 on the target Paperwhite; other models remain unverified until tested.
 
 ## Installation
 
-There is no published end-user release yet. For a release candidate or future v0.1.0 download:
+For the v0.1.0 release package:
 
 1. Extract `koreader-dream-diary-v0.1.0.zip`.
 2. Copy the resulting `dreamdiary.koplugin` directory into KOReader's `plugins` directory.
@@ -89,7 +89,7 @@ ln -s /path/to/koreader-dream-diary/dreamdiary.koplugin \
 
 Then restart KOReader or its emulator. The two Dispatcher actions and the complete interface are available without SimpleUI; SimpleUI only consumes the optional general actions.
 
-The macOS SDL emulator identifies the host keyboard as a physical keyboard, so KOReader hides its virtual keyboard by default. To test the on-screen keyboard, enable **KOReader Settings → Keyboard → Show virtual keyboard**; while a text field is focused, **Shift + Home** also toggles it temporarily. A physical Kindle test is still required for real touch, e-ink refresh, and device keyboard behavior before release.
+The macOS SDL emulator identifies the host keyboard as a physical keyboard, so KOReader hides its virtual keyboard by default. To test the on-screen keyboard, enable **KOReader Settings → Keyboard → Show virtual keyboard**; while a text field is focused, **Shift + Home** also toggles it temporarily. The v0.1.0 flow was also verified on a physical Paperwhite; future UI changes should repeat that device-level check.
 
 Run the automated suite through the KOReader checkout so it uses the same LuaJIT and SQLite library as the plugin:
 
