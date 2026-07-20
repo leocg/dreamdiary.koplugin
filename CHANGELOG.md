@@ -36,6 +36,7 @@ The project follows [Semantic Versioning](https://semver.org/).
 - Native Dream Diary settings, numeric PIN keypad, PIN limitation warning, and automated preference/security/i18n coverage.
 - DD-P06 validation of the shared Dispatcher contract used by gestures and SimpleUI Quick Actions.
 - Isolated Reader and File Manager startup verification with Dream Diary installed and SimpleUI absent.
+- A translated Hide/Show keyboard control in the full-screen capture editor.
 
 ### Changed
 
@@ -43,3 +44,4 @@ The project follows [Semantic Versioning](https://semver.org/).
 - Selecting Dream Diary now opens the capture editor directly instead of a development notice.
 - Selecting Dream Diary now opens the dashboard; the general record action still opens capture directly.
 - Long-press actions now work from both dashboard recents and the complete history through explicit item hold callbacks.
+- Capture now suspends its keyboard before opening Title, Mood, date, confirmation, or validation overlays and restores the user's previous keyboard state after they close.

@@ -53,6 +53,8 @@ A atualização preserva `dreamdiary.sqlite3` e `dreamdiary_settings.lua`, pois 
 
 Abra **Tools → Dream Diary** para acessar o dashboard. `Registrar um sonho` abre o editor com o corpo em foco. Registros recentes abrem diretamente; `Todos os sonhos` mostra o histórico paginado completo.
 
+O editor oculta o teclado enquanto os diálogos de Título, Humor, data, confirmação e aviso estão abertos. Use `Ocultar teclado` / `Exibir teclado` para controlá-lo manualmente sem sair do rascunho.
+
 Duas ações gerais do KOReader ficam disponíveis para gestos e ações de sistema do SimpleUI: `Dream Diary: Dashboard` e `Dream Diary: Add new`. A segunda ignora o dashboard para oferecer o fluxo de captura mais curto.
 
 Abra `Configurações` no final do dashboard para ajustar Title e Mood opcionais, atribuição da data, início da noite, proteção por PIN e idioma da interface.

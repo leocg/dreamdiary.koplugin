@@ -36,6 +36,7 @@ function Compose:new(options)
         date_changed = false,
         on_saved = options.on_saved,
         on_closed = options.on_closed,
+        device = options.device or require("device"),
         ui_manager = options.ui_manager or require("ui/uimanager"),
         input_dialog = options.input_dialog or require("ui/widget/inputdialog"),
         button_dialog = options.button_dialog or require("ui/widget/buttondialog"),
@@ -83,10 +84,83 @@ function Compose:updateFieldButton(id, text)
     end
 end
 
+function Compose:setKeyboardButtonState(visible)
+    local text = visible and _("Hide keyboard") or _("Show keyboard")
+    if self.keyboard_button then
+        self.keyboard_button.text = text
+    end
+    self:updateFieldButton("keyboard", text)
+end
+
+function Compose:toggleKeyboard()
+    local dialog = self.dialog
+    if not dialog or not dialog.isKeyboardVisible or not dialog.toggleKeyboard then
+        return
+    end
+
+    local visible = dialog:isKeyboardVisible() == true
+    self:setKeyboardButtonState(not visible)
+    dialog:toggleKeyboard()
+    if self.device and self.device.startTextInput then
+        self.device:startTextInput()
+    end
+end
+
+function Compose:suspendKeyboard()
+    local token = {
+        dialog = self.dialog,
+        was_visible = false,
+    }
+    local dialog = token.dialog
+    if not dialog or not dialog.isKeyboardVisible or not dialog.toggleKeyboard then
+        return token
+    end
+
+    token.was_visible = dialog:isKeyboardVisible() == true
+    if token.was_visible then
+        self:setKeyboardButtonState(false)
+        dialog:toggleKeyboard(false)
+    end
+    return token
+end
+
+function Compose:restoreKeyboard(token)
+    if not token or token.restore_requested then
+        return
+    end
+    token.restore_requested = true
+    if not token.was_visible then
+        return
+    end
+
+    local function restore()
+        local dialog = token.dialog
+        if self.dialog ~= dialog or not dialog.isKeyboardVisible or not dialog.toggleKeyboard then
+            return
+        end
+        if dialog:isKeyboardVisible() == true then
+            return
+        end
+        self:setKeyboardButtonState(true)
+        dialog:toggleKeyboard()
+        if self.device and self.device.startTextInput then
+            self.device:startTextInput()
+        end
+    end
+
+    if self.ui_manager.nextTick then
+        self.ui_manager:nextTick(restore)
+    else
+        restore()
+    end
+end
+
 function Compose:showTitleEditor()
+    local keyboard = self:suspendKeyboard()
     local title_dialog
     title_dialog = self.input_dialog:new {
         title = _("Dream title"),
+        stop_events_propagation = true,
         input = self.title or "",
         input_hint = _("Optional title"),
         condensed = true,
@@ -96,7 +170,11 @@ function Compose:showTitleEditor()
             {
                 {
                     text = _("Cancel"),
-                    callback = function() self.ui_manager:close(title_dialog) end,
+                    id = "close",
+                    callback = function()
+                        self.ui_manager:close(title_dialog)
+                        self:restoreKeyboard(keyboard)
+                    end,
                 },
                 {
                     text = _("Set title"),
@@ -106,6 +184,7 @@ function Compose:showTitleEditor()
                         if self.title == "" then self.title = nil end
                         self.ui_manager:close(title_dialog)
                         self:updateFieldButton("dream_title", self:titleButtonLabel())
+                        self:restoreKeyboard(keyboard)
                     end,
                 },
             },
@@ -116,13 +195,18 @@ function Compose:showTitleEditor()
 end
 
 function Compose:showMoodPicker()
+    local keyboard = self:suspendKeyboard()
     local mood_dialog
+    local function closeMoodPicker()
+        self.ui_manager:close(mood_dialog)
+        self:restoreKeyboard(keyboard)
+    end
     local buttons = { {
         {
             text = _("Not set"),
             callback = function()
                 self.mood = nil
-                self.ui_manager:close(mood_dialog)
+                closeMoodPicker()
                 self:updateFieldButton("dream_mood", self:moodButtonLabel())
             end,
         },
@@ -133,25 +217,33 @@ function Compose:showMoodPicker()
             text = Mood.label(key),
             callback = function()
                 self.mood = selected
-                self.ui_manager:close(mood_dialog)
+                closeMoodPicker()
                 self:updateFieldButton("dream_mood", self:moodButtonLabel())
             end,
         } })
     end
     table.insert(buttons, { {
         text = _("Cancel"),
-        callback = function() self.ui_manager:close(mood_dialog) end,
+        callback = closeMoodPicker,
     } })
     mood_dialog = self.button_dialog:new {
         title = _("Mood on waking"),
         buttons = buttons,
+        stop_events_propagation = true,
+        tap_close_callback = function()
+            self:restoreKeyboard(keyboard)
+        end,
     }
     self.ui_manager:show(mood_dialog)
 end
 
 function Compose:showMessage(text)
+    local keyboard = self:suspendKeyboard()
     self.ui_manager:show(self.info_message:new {
         text = text,
+        dismiss_callback = function()
+            self:restoreKeyboard(keyboard)
+        end,
     })
 end
 
@@ -178,8 +270,9 @@ function Compose:showDatePicker()
         return
     end
 
+    local keyboard = self:suspendKeyboard()
     local current_year = tonumber(os.date("%Y"))
-    self.ui_manager:show(self.date_time_widget:new {
+    local date_dialog = self.date_time_widget:new {
         year = tonumber(year),
         month = tonumber(month),
         day = tonumber(day),
@@ -204,7 +297,20 @@ function Compose:showDatePicker()
                 end
             end
         end,
-    })
+    }
+    local original_on_close = date_dialog.onClose
+    if original_on_close then
+        date_dialog.onClose = function(widget, ...)
+            local result = original_on_close(widget, ...)
+            self:restoreKeyboard(keyboard)
+            return result
+        end
+    else
+        date_dialog.cancel_callback = function()
+            self:restoreKeyboard(keyboard)
+        end
+    end
+    self.ui_manager:show(date_dialog)
 end
 
 function Compose:save()
@@ -283,6 +389,7 @@ function Compose:cancel()
         return
     end
 
+    local keyboard = self:suspendKeyboard()
     self.ui_manager:show(self.confirm_box:new {
         text = self.dream and _([[Discard your changes?
 
@@ -292,6 +399,9 @@ Your text will not be saved.]]),
         cancel_text = _("Keep writing"),
         ok_text = self.dream and _("Discard changes") or _("Discard dream"),
         dismissable = false,
+        cancel_callback = function()
+            self:restoreKeyboard(keyboard)
+        end,
         ok_callback = function()
             self:close()
         end,
@@ -327,6 +437,14 @@ function Compose:show()
             end,
         },
     })
+    self.keyboard_button = {
+        text = _("Hide keyboard"),
+        id = "keyboard",
+        callback = function()
+            self:toggleKeyboard()
+        end,
+    }
+    table.insert(field_rows, { self.keyboard_button })
     table.insert(field_rows, {
         {
             text = _("Cancel"),

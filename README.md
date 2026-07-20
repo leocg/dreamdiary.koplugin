@@ -53,6 +53,8 @@ Upgrading preserves `dreamdiary.sqlite3` and `dreamdiary_settings.lua`, because 
 
 Open **Tools → Dream Diary** for the dashboard. `Record a dream` opens the editor with the body focused first. Recent entries open directly; `All dreams` shows the complete paginated history.
 
+The editor hides its keyboard while Title, Mood, date, confirmation, and warning dialogs are open. Use `Hide keyboard` / `Show keyboard` to control it manually without leaving the draft.
+
 Two general KOReader actions are available for gestures and SimpleUI system actions: `Dream Diary: Dashboard` and `Dream Diary: Add new`. The second action bypasses the dashboard for the shortest capture flow.
 
 Open `Settings` at the bottom of the dashboard to configure optional Title and Mood fields, date assignment, the night boundary, PIN protection, and interface language.

@@ -8,6 +8,11 @@ local function widgetClass(kind)
     return {
         new = function(_, options)
             options.kind = kind
+            if kind == "date" then
+                function options:onClose()
+                    self.closed = true
+                end
+            end
             return options
         end,
     }
@@ -17,12 +22,21 @@ local function harness(dreams, options)
     options = options or {}
     local shown = {}
     local closed = {}
+    local device = {
+        text_input_starts = 0,
+        startTextInput = function(self)
+            self.text_input_starts = self.text_input_starts + 1
+        end,
+    }
     local ui_manager = {
         show = function(_, widget)
             table.insert(shown, widget)
         end,
         close = function(_, widget)
             table.insert(closed, widget)
+        end,
+        nextTick = function(_, callback)
+            callback()
         end,
     }
     local input_dialog = {
@@ -32,6 +46,8 @@ local function harness(dreams, options)
                 options = options,
                 text = options.input,
                 keyboard_shown = false,
+                keyboard_visible = false,
+                toggle_calls = {},
             }
             local buttons = {}
             for _, row in ipairs(options.buttons or {}) do
@@ -57,6 +73,26 @@ local function harness(dreams, options)
             end
             function dialog:onShowKeyboard()
                 self.keyboard_shown = true
+                self.keyboard_visible = true
+            end
+            function dialog:isKeyboardVisible()
+                return self.keyboard_visible
+            end
+            function dialog:toggleKeyboard(force_toggle)
+                table.insert(self.toggle_calls, force_toggle == nil and "toggle" or force_toggle)
+                local visible = self.keyboard_visible
+                if force_toggle == false then
+                    self._keyboard_was_visible = visible == true
+                    self.keyboard_visible = false
+                elseif force_toggle == true then
+                    self.keyboard_visible = true
+                elseif self._keyboard_was_visible ~= nil then
+                    self.keyboard_visible = self._keyboard_was_visible
+                    self._keyboard_was_visible = nil
+                else
+                    self.keyboard_visible = not visible
+                end
+                self.keyboard_shown = self.keyboard_visible
             end
             function dialog:reinit()
                 self.reinitialized = true
@@ -70,6 +106,7 @@ local function harness(dreams, options)
         dream = options.dream,
         on_saved = options.on_saved,
         on_closed = options.on_closed,
+        device = device,
         ui_manager = ui_manager,
         input_dialog = input_dialog,
         button_dialog = options.button_dialog or widgetClass("button"),
@@ -78,7 +115,7 @@ local function harness(dreams, options)
         info_message = widgetClass("info"),
         notification = widgetClass("notification"),
     })
-    return compose, shown, closed
+    return compose, shown, closed, device
 end
 
 describe("Dream capture", function()
@@ -92,8 +129,10 @@ describe("Dream capture", function()
         assert.is_true(dialog.options.condensed)
         assert.is_true(dialog.options.allow_newline)
         assert.are.equal("dream_date", dialog.options.buttons[1][1].id)
-        assert.are.equal("close", dialog.options.buttons[2][1].id)
-        assert.are.equal("save", dialog.options.buttons[2][2].id)
+        assert.are.equal("keyboard", dialog.options.buttons[2][1].id)
+        assert.are.equal("Hide keyboard", dialog.options.buttons[2][1].text)
+        assert.are.equal("close", dialog.options.buttons[3][1].id)
+        assert.are.equal("save", dialog.options.buttons[3][2].id)
     end)
 
     it("adds Title and Mood only when their preferences are enabled", function()
@@ -117,10 +156,28 @@ describe("Dream capture", function()
         assert.are.equal("dream_title", dialog.options.buttons[1][1].id)
         assert.are.equal("dream_mood", dialog.options.buttons[2][1].id)
         assert.are.equal("dream_date", dialog.options.buttons[3][1].id)
+        assert.are.equal("keyboard", dialog.options.buttons[4][1].id)
         assert.is_true(dialog.keyboard_shown)
         assert.is_true(compose:save())
         assert.are.equal("Casa azul", received.title)
         assert.are.equal("calm", received.mood)
+    end)
+
+    it("lets the user hide and restore the keyboard without losing the draft", function()
+        local compose, _, _, device = harness({ create = function() end })
+        local dialog = compose:show()
+        dialog.text = "Ainda estou escrevendo"
+        local keyboard_button = dialog.options.buttons[2][1]
+
+        keyboard_button.callback()
+        assert.is_false(dialog.keyboard_visible)
+        assert.are.equal("Show keyboard", keyboard_button.text)
+        assert.are.equal("Ainda estou escrevendo", dialog.text)
+
+        keyboard_button.callback()
+        assert.is_true(dialog.keyboard_visible)
+        assert.are.equal("Hide keyboard", keyboard_button.text)
+        assert.are.equal(2, device.text_input_starts)
     end)
 
     it("updates Title and Mood labels immediately after their pickers close", function()
@@ -134,8 +191,10 @@ describe("Dream capture", function()
 
         dialog.options.buttons[1][1].callback()
         local title_dialog = shown[2]
+        assert.is_false(dialog.keyboard_visible)
         title_dialog.text = "Casa azul"
         title_dialog.options.buttons[1][2].callback()
+        assert.is_true(dialog.keyboard_visible)
         local title_button = dialog.button_table:getButtonById("dream_title")
         assert.matches("Casa azul", title_button.text)
         assert.are.equal(400, title_button.set_width)
@@ -143,11 +202,34 @@ describe("Dream capture", function()
 
         dialog.options.buttons[2][1].callback()
         local mood_dialog = shown[3]
+        assert.is_false(dialog.keyboard_visible)
         mood_dialog.buttons[3][1].callback()
+        assert.is_true(dialog.keyboard_visible)
         local mood_button = dialog.button_table:getButtonById("dream_mood")
         assert.matches("Calm", mood_button.text)
         assert.are.equal(400, mood_button.set_width)
         assert.is_true(mood_button.refreshed)
+    end)
+
+    it("keeps the keyboard hidden after an overlay when the user hid it manually", function()
+        local settings = {
+            get = function(_, key)
+                return key == "mood_enabled"
+            end,
+        }
+        local compose, shown = harness({ create = function() end }, { settings = settings })
+        local dialog = compose:show()
+        local keyboard_button = dialog.options.buttons[3][1]
+
+        keyboard_button.callback()
+        assert.is_false(dialog.keyboard_visible)
+
+        dialog.options.buttons[1][1].callback()
+        local mood_dialog = shown[2]
+        mood_dialog.buttons[#mood_dialog.buttons][1].callback()
+
+        assert.is_false(dialog.keyboard_visible)
+        assert.are.equal("Show keyboard", keyboard_button.text)
     end)
 
     it("saves Unicode text, closes the editor, and gives short feedback", function()
@@ -223,9 +305,15 @@ describe("Dream capture", function()
         local confirm = shown[2]
         assert.are.equal("confirm", confirm.kind)
         assert.is_false(confirm.dismissable)
+        assert.is_false(dialog.keyboard_visible)
         assert.are.equal(0, #closed)
         assert.are.equal(dialog, compose.dialog)
 
+        confirm.cancel_callback()
+        assert.is_true(dialog.keyboard_visible)
+
+        compose:cancel()
+        confirm = shown[3]
         confirm.ok_callback()
         assert.are.equal(dialog, closed[1])
         assert.is_nil(compose.dialog)
@@ -280,6 +368,9 @@ describe("Dream capture", function()
         local date_time_widget = {
             new = function(_, options)
                 date_options = options
+                function options:onClose()
+                    self.closed = true
+                end
                 return options
             end,
         }
@@ -291,12 +382,31 @@ describe("Dream capture", function()
 
         compose:showDatePicker()
         assert.are.equal(date_options, shown[2])
+        assert.is_false(dialog.keyboard_visible)
         date_options.callback({ year = 2026, month = 7, day = 18 })
 
         assert.are.equal("2026-07-18", compose.dream_date)
         assert.is_true(compose.date_changed)
         assert.matches("2026%-07%-18", dialog.description)
         assert.is_true(dialog.reinitialized)
+        date_options:onClose()
+        assert.is_true(date_options.closed)
+        assert.is_true(dialog.keyboard_visible)
+    end)
+
+    it("keeps validation messages above the editor and restores the keyboard after dismissal", function()
+        local compose, shown = harness({
+            create = function()
+                return nil, "body_required"
+            end,
+        })
+        local dialog = compose:show()
+
+        assert.is_false(compose:save())
+        local message = shown[2]
+        assert.is_false(dialog.keyboard_visible)
+        message.dismiss_callback()
+        assert.is_true(dialog.keyboard_visible)
     end)
 end)
 

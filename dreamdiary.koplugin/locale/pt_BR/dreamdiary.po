@@ -2,6 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dream Diary 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/leoborges/koreader-dream-diary/issues\n"
+"POT-Creation-Date: 2026-07-20 17:00-0300\n"
 "PO-Revision-Date: 2026-07-20 15:45-0300\n"
 "Last-Translator: Leandro Borges <leo@bravocreative.com.br>\n"
 "Language-Team: Portuguese (Brazil)\n"
@@ -158,6 +159,9 @@ msgstr "Digite o PIN atual"
 msgid "Full protection"
 msgstr "Proteção completa"
 
+msgid "Hide keyboard"
+msgstr "Ocultar teclado"
+
 msgid "History only"
 msgstr "Somente histórico"
 
@@ -283,6 +287,9 @@ msgstr "Exibir Humor"
 
 msgid "Show Title"
 msgstr "Exibir Título"
+
+msgid "Show keyboard"
+msgstr "Exibir teclado"
 
 msgid "Sleep date"
 msgstr "Data de dormir"

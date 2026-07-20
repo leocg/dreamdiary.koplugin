@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Dream Diary 0.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/leoborges/koreader-dream-diary/"
 "issues\n"
-"POT-Creation-Date: 2026-07-20 16:11-0300\n"
+"POT-Creation-Date: 2026-07-20 17:00-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -64,148 +64,157 @@ msgid ""
 "Restart KOReader and check the log for details."
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:69 dreamdiary.koplugin/ui/compose.lua:73
-#: dreamdiary.koplugin/ui/compose.lua:122
-msgid "Not set"
-msgstr ""
-
-#: dreamdiary.koplugin/ui/compose.lua:69
+#: dreamdiary.koplugin/ui/compose.lua:70
 msgid "Title:"
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:73
+#: dreamdiary.koplugin/ui/compose.lua:70 dreamdiary.koplugin/ui/compose.lua:74
+#: dreamdiary.koplugin/ui/compose.lua:206
+msgid "Not set"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:74
 #: dreamdiary.koplugin/ui/presentation.lua:62
 msgid "Mood:"
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:89
+#: dreamdiary.koplugin/ui/compose.lua:88 dreamdiary.koplugin/ui/compose.lua:441
+msgid "Hide keyboard"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:88
+msgid "Show keyboard"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:162
 msgid "Dream title"
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:91
+#: dreamdiary.koplugin/ui/compose.lua:165
 msgid "Optional title"
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:98 dreamdiary.koplugin/ui/compose.lua:142
-#: dreamdiary.koplugin/ui/compose.lua:332
+#: dreamdiary.koplugin/ui/compose.lua:172
+#: dreamdiary.koplugin/ui/compose.lua:226
+#: dreamdiary.koplugin/ui/compose.lua:450
 #: dreamdiary.koplugin/ui/pin_dialog.lua:98
 #: dreamdiary.koplugin/ui/settings.lua:87
 #: dreamdiary.koplugin/ui/settings.lua:149
 msgid "Cancel"
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:102
+#: dreamdiary.koplugin/ui/compose.lua:180
 msgid "Set title"
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:146
+#: dreamdiary.koplugin/ui/compose.lua:230
 msgid "Mood on waking"
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:172
+#: dreamdiary.koplugin/ui/compose.lua:264
 #: dreamdiary.koplugin/ui/presentation.lua:58
 msgid "Dream date:"
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:188
+#: dreamdiary.koplugin/ui/compose.lua:281
 #: dreamdiary.koplugin/ui/settings.lua:110
 #: dreamdiary.koplugin/ui/settings.lua:251
 msgid "Dream date"
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:189
+#: dreamdiary.koplugin/ui/compose.lua:282
 msgid "Set date"
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:235
+#: dreamdiary.koplugin/ui/compose.lua:341
 msgid ""
 "Your changes were not saved.\n"
 "\n"
 "Your text is still here. Try again."
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:237
+#: dreamdiary.koplugin/ui/compose.lua:343
 msgid ""
 "Your dream was not saved.\n"
 "\n"
 "Your text is still here. Try again."
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:245
+#: dreamdiary.koplugin/ui/compose.lua:351
 msgid "Write something you remember before saving."
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:247
+#: dreamdiary.koplugin/ui/compose.lua:353
 msgid ""
 "Your changes were not saved.\n"
 "\n"
 "Your text is still here. Check the fields and try again."
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:249
+#: dreamdiary.koplugin/ui/compose.lua:355
 msgid ""
 "Your dream was not saved.\n"
 "\n"
 "Your text is still here. Check the fields and try again."
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:258
-msgid "Dream saved."
-msgstr ""
-
-#: dreamdiary.koplugin/ui/compose.lua:258
+#: dreamdiary.koplugin/ui/compose.lua:364
 msgid "Dream updated."
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:287
+#: dreamdiary.koplugin/ui/compose.lua:364
+msgid "Dream saved."
+msgstr ""
+
+#: dreamdiary.koplugin/ui/compose.lua:394
 msgid ""
 "Discard your changes?\n"
 "\n"
 "Your edits will not be saved."
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:289
+#: dreamdiary.koplugin/ui/compose.lua:396
 msgid ""
 "Discard this dream?\n"
 "\n"
 "Your text will not be saved."
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:292
+#: dreamdiary.koplugin/ui/compose.lua:399
 msgid "Keep writing"
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:293
+#: dreamdiary.koplugin/ui/compose.lua:400
 msgid "Discard changes"
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:293
+#: dreamdiary.koplugin/ui/compose.lua:400
 msgid "Discard dream"
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:323
+#: dreamdiary.koplugin/ui/compose.lua:433
 msgid "Change date"
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:339
+#: dreamdiary.koplugin/ui/compose.lua:457
 msgid "Save changes"
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:339
+#: dreamdiary.koplugin/ui/compose.lua:457
 msgid "Save dream"
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:349
+#: dreamdiary.koplugin/ui/compose.lua:467
 msgid "Edit dream"
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:349
+#: dreamdiary.koplugin/ui/compose.lua:467
 #: dreamdiary.koplugin/ui/dashboard.lua:30
 #: dreamdiary.koplugin/ui/dream_list.lua:49
 msgid "Record a dream"
 msgstr ""
 
-#: dreamdiary.koplugin/ui/compose.lua:351
+#: dreamdiary.koplugin/ui/compose.lua:469
 msgid "Write whatever you remember…"
 msgstr ""
 
@@ -351,12 +360,12 @@ msgstr ""
 msgid "This cannot be undone."
 msgstr ""
 
-#: dreamdiary.koplugin/ui/settings.lua:7 dreamdiary.koplugin/ui/settings.lua:20
-msgid "Off"
-msgstr ""
-
 #: dreamdiary.koplugin/ui/settings.lua:7
 msgid "On"
+msgstr ""
+
+#: dreamdiary.koplugin/ui/settings.lua:7 dreamdiary.koplugin/ui/settings.lua:20
+msgid "Off"
 msgstr ""
 
 #: dreamdiary.koplugin/ui/settings.lua:12
