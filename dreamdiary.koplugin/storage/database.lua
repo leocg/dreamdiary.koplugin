@@ -158,6 +158,12 @@ function Database:list(options)
     end)
 end
 
+function Database:count()
+    return self:_withConnection(function(conn)
+        return tonumber(conn:rowexec("SELECT COUNT(*) FROM dreams")) or 0
+    end)
+end
+
 function Database:get(id)
     return self:_withConnection(function(conn)
         local stmt = conn:prepare("SELECT " .. DETAIL_COLUMNS .. " FROM dreams WHERE id = ?")

@@ -13,7 +13,8 @@ local function widgetClass(kind)
     }
 end
 
-local function harness(dreams)
+local function harness(dreams, options)
+    options = options or {}
     local shown = {}
     local closed = {}
     local ui_manager = {
@@ -38,13 +39,20 @@ local function harness(dreams)
             function dialog:onShowKeyboard()
                 self.keyboard_shown = true
             end
+            function dialog:reinit()
+                self.reinitialized = true
+            end
             return dialog
         end,
     }
     local compose = Compose:new({
         dreams = dreams,
+        dream = options.dream,
+        on_saved = options.on_saved,
+        on_closed = options.on_closed,
         ui_manager = ui_manager,
         input_dialog = input_dialog,
+        date_time_widget = options.date_time_widget or widgetClass("date"),
         confirm_box = widgetClass("confirm"),
         info_message = widgetClass("info"),
         notification = widgetClass("notification"),
@@ -62,8 +70,9 @@ describe("Dream capture", function()
         assert.is_true(dialog.options.fullscreen)
         assert.is_true(dialog.options.condensed)
         assert.is_true(dialog.options.allow_newline)
-        assert.are.equal("close", dialog.options.buttons[1][1].id)
-        assert.are.equal("save", dialog.options.buttons[1][2].id)
+        assert.are.equal("dream_date", dialog.options.buttons[1][1].id)
+        assert.are.equal("close", dialog.options.buttons[2][1].id)
+        assert.are.equal("save", dialog.options.buttons[2][2].id)
     end)
 
     it("saves Unicode text, closes the editor, and gives short feedback", function()
@@ -146,23 +155,97 @@ describe("Dream capture", function()
         assert.are.equal(dialog, closed[1])
         assert.is_nil(compose.dialog)
     end)
+
+    it("updates an existing dream and reopens its detail through the callback", function()
+        local received_id
+        local received_changes
+        local callback_dream
+        local compose, shown, closed = harness({
+            update = function(_, id, changes)
+                received_id = id
+                received_changes = changes
+                return { id = id, dream_date = changes.dream_date, body = changes.body }
+            end,
+        }, {
+            dream = { id = 9, dream_date = "2026-07-20", body = "Original" },
+            on_saved = function(dream) callback_dream = dream end,
+        })
+        local dialog = compose:show()
+        dialog.text = "Revisto"
+
+        assert.is_true(compose:save())
+        assert.are.equal(9, received_id)
+        assert.are.equal("Revisto", received_changes.body)
+        assert.are.equal("2026-07-20", received_changes.dream_date)
+        assert.are.equal(9, callback_dream.id)
+        assert.are.equal(dialog, closed[1])
+        assert.are.equal("Dream updated.", shown[2].text)
+    end)
+
+    it("closes an unchanged edit directly but confirms modified edits", function()
+        local dream = { id = 9, dream_date = "2026-07-20", body = "Original" }
+        local compose, shown, closed = harness({ update = function() end }, { dream = dream })
+        local dialog = compose:show()
+
+        compose:cancel()
+        assert.are.equal(dialog, closed[1])
+        assert.are.equal(1, #shown)
+
+        compose, shown, closed = harness({ update = function() end }, { dream = dream })
+        dialog = compose:show()
+        dialog.text = "Alterado"
+        compose:cancel()
+        assert.are.equal("confirm", shown[2].kind)
+        assert.are.equal("Discard changes", shown[2].ok_text)
+        assert.are.equal(0, #closed)
+    end)
+
+    it("changes the effective date with KOReader's native date picker", function()
+        local date_options
+        local date_time_widget = {
+            new = function(_, options)
+                date_options = options
+                return options
+            end,
+        }
+        local compose, shown = harness({ create = function() end }, {
+            date_time_widget = date_time_widget,
+        })
+        local dialog = compose:show()
+        compose.dream_date = "2026-07-20"
+
+        compose:showDatePicker()
+        assert.are.equal(date_options, shown[2])
+        date_options.callback({ year = 2026, month = 7, day = 18 })
+
+        assert.are.equal("2026-07-18", compose.dream_date)
+        assert.is_true(compose.date_changed)
+        assert.matches("2026%-07%-18", dialog.description)
+        assert.is_true(dialog.reinitialized)
+    end)
 end)
 
 describe("Dream capture Dispatcher action", function()
-    it("registers a stable general action for gestures and launchers", function()
-        local registered
+    it("registers distinct dashboard and add-new actions for gestures and launchers", function()
+        local registered = {}
         local dispatcher = {
             registerAction = function(_, action_id, options)
-                registered = { action_id = action_id, options = options }
+                registered[action_id] = options
             end,
         }
 
         DispatcherIntegration.register(dispatcher)
 
-        assert.are.equal("dreamdiary_record_dream", registered.action_id)
-        assert.are.equal("DreamDiaryRecordDream", registered.options.event)
-        assert.are.equal("none", registered.options.category)
-        assert.is_true(registered.options.general)
-        assert.matches("Record a dream", registered.options.title)
+        local dashboard = registered.dreamdiary_open_dashboard
+        assert.are.equal("DreamDiaryOpenDashboard", dashboard.event)
+        assert.are.equal("none", dashboard.category)
+        assert.is_true(dashboard.general)
+        assert.are.equal("Dream Diary: Dashboard", dashboard.title)
+
+        local add_new = registered.dreamdiary_record_dream
+        assert.are.equal("DreamDiaryRecordDream", add_new.event)
+        assert.are.equal("none", add_new.category)
+        assert.is_true(add_new.general)
+        assert.are.equal("Dream Diary: Add new", add_new.title)
     end)
 end)

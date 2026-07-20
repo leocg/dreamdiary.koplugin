@@ -72,6 +72,13 @@ describe("Dream Diary database", function()
         assert.are.equal("Primeira linha Segunda linha", listed[2].body_preview)
     end)
 
+    it("counts dreams without loading their contents", function()
+        assert.are.equal(0, database:count())
+        database:create(dream({ body = "Um" }))
+        database:create(dream({ body = "Dois" }))
+        assert.are.equal(2, database:count())
+    end)
+
     it("paginates multiple dreams from the same day and minute", function()
         local timestamp = Support.timestamp(2026, 7, 11, 6, 30)
         local ids = {}
@@ -179,6 +186,12 @@ describe("Dream service", function()
         assert.are.equal("2026-07-11", wake.dream_date)
         assert.are.equal("2026-07-10", sleep.dream_date)
         assert.are.equal("2026-07-11", record.dream_date)
+    end)
+
+    it("previews the effective date before capture", function()
+        local date, basis = service:defaultDate(Support.timestamp(2026, 7, 10, 23, 30))
+        assert.are.equal("2026-07-11", date)
+        assert.are.equal("wake_date", basis)
     end)
 
     it("does not recalculate historical records when preferences change", function()

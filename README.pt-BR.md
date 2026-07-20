@@ -4,7 +4,7 @@
 
 Dream Diary é um diário de sonhos local e offline-first para KOReader. O objetivo principal é simples: permitir que você acorde, abra uma ação e comece a escrever antes que o sonho desapareça.
 
-> Estado do desenvolvimento: a v0.1 está em desenvolvimento ativo. O DD-P03 adiciona captura de sonhos em tela cheia testada, com foco imediato no teclado, cancelamento seguro e preservação do rascunho em erros. O dashboard e as telas de histórico ainda não foram implementados.
+> Estado do desenvolvimento: a v0.1 está em desenvolvimento ativo. O DD-P04 adiciona dashboard nativo, sonhos recentes, histórico paginado, leitura completa, edição de corpo/data e exclusão confirmada. Preferências, proteção por PIN e traduções no runtime ainda estão pendentes.
 
 O plugin fica fixado diretamente no menu **Tools** do KOReader, depois do BookOrbit quando ele estiver instalado ou depois do Calibre nos demais casos. Não é necessário abrir `Mais ferramentas`.
 
@@ -12,7 +12,7 @@ O plugin fica fixado diretamente no menu **Tools** do KOReader, depois do BookOr
 
 - Captura rápida em tela cheia, com o corpo do sonho recebendo o foco primeiro. *(Implementada no DD-P03.)*
 - Armazenamento local em SQLite, sem conta, telemetria ou requests de rede no runtime.
-- Dashboard, histórico paginado, detalhe, edição e exclusão confirmada.
+- Dashboard, histórico paginado, detalhe, edição de corpo/data e exclusão confirmada. *(Implementados no DD-P04.)*
 - Campos Title e Mood opcionais, desligados por padrão.
 - Três modos de data: dia de acordar, dia de dormir ou data do registro.
 - Inglês e português brasileiro, com detecção automática e fallback em inglês.
@@ -43,9 +43,11 @@ ln -s /caminho/koreader-dream-diary/dreamdiary.koplugin \
   /caminho/koreader/.koreader-dev/plugins/dreamdiary.koplugin
 ```
 
-Depois reinicie o KOReader ou o emulador. Selecione **Dream Diary** diretamente no primeiro bloco do menu Tools; o editor em tela cheia abre imediatamente com o teclado pronto. Ao salvar, o sonho é gravado no banco local e uma confirmação breve é exibida.
+Depois reinicie o KOReader ou o emulador. Selecione **Dream Diary** diretamente no primeiro bloco do menu Tools para abrir o dashboard. `Record a dream` é a primeira ação e recebe o maior destaque; ela abre o editor em tela cheia com o teclado pronto. Registros recentes podem ser abertos diretamente, enquanto `All dreams` oferece o histórico completo e paginado.
 
-O DD-P03 também registra `Dream Diary: Record a dream` como ação geral do KOReader. A integração por gesto e SimpleUI será validada em uma etapa posterior do desenvolvimento.
+Duas ações gerais do KOReader ficam disponíveis para gestos e ações de sistema do SimpleUI: `Dream Diary: Dashboard` abre o dashboard, enquanto `Dream Diary: Add new` o ignora e abre a captura diretamente.
+
+O emulador SDL do macOS identifica o teclado do computador como teclado físico, então o KOReader oculta o teclado virtual por padrão. Para testar o teclado na tela, ative **Configurações do KOReader → Teclado → Mostrar teclado virtual**; com um campo de texto em foco, **Shift + Home** também o alterna temporariamente. Um teste no Kindle físico continua obrigatório antes da release para validar toque real, atualização e-ink e comportamento do teclado no dispositivo.
 
 Execute a suíte automatizada pelo checkout do KOReader para usar o mesmo LuaJIT e a mesma biblioteca SQLite do plugin:
 

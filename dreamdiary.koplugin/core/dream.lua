@@ -87,8 +87,20 @@ function Dream:create(input)
     })
 end
 
+function Dream:defaultDate(recorded_at)
+    local timestamp, timestamp_error = Validation.timestamp(recorded_at or self.clock())
+    if not timestamp then
+        return nil, timestamp_error
+    end
+    return DreamDate.calculate(timestamp, self.date_mode, self.night_start)
+end
+
 function Dream:list(options)
     return self.repository:list(options)
+end
+
+function Dream:count()
+    return self.repository:count()
 end
 
 function Dream:get(id)
