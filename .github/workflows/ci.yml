@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Install validation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y gettext luajit shellcheck unzip zip
+
+      - name: Check Lua syntax
+        shell: bash
+        run: |
+          status=0
+          while IFS= read -r -d '' file; do
+            luajit -b "$file" /dev/null || status=1
+          done < <(find . -name '*.lua' -not -path './.git/*' -print0)
+          exit "$status"
+
+      - name: Validate translations
+        run: msgfmt --check --check-accelerators -o /dev/null locale/pt_BR/dreamdiary.po
+
+      - name: Check packaging script
+        run: shellcheck scripts/package.sh
+
+      - name: Build and verify release package
+        shell: bash
+        run: |
+          version="$(sed -n 's/^[[:space:]]*version = "\([^"]*\)",/\1/p' _meta.lua)"
+          ./scripts/package.sh "$version"
+          archive="dist/dreamdiary.koplugin-v${version}.zip"
+          unzip -t "$archive"
+          (cd dist && shasum -a 256 -c "dreamdiary.koplugin-v${version}.zip.sha256")
+          if unzip -Z1 "$archive" | grep -Eq '(^|/)(spec|scripts|\.github)(/|$)|(^|/)(README|CHANGELOG|CONTRIBUTING|SECURITY)(\.|$)'; then
+            echo "Development-only content was found in the release archive" >&2
+            exit 1
+          fi

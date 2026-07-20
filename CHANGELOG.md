@@ -10,38 +10,39 @@ The project follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- DD-P01 project scaffold.
+- Initial project scaffold.
 - Minimal KOReader plugin registration in File Manager and Reader contexts.
 - English and Brazilian Portuguese project documentation.
 - AGPL-3.0 licensing and initial contribution/security guidance.
-- DD-P02 SQLite schema version 1 with idempotent migrations.
+- SQLite schema version 1 with idempotent migrations.
 - Transactional dream create, list, get, update, and delete operations.
 - Wake-date, sleep-date, and record-date calculation with a configurable night boundary.
 - KOReader-native automated tests for storage, domain rules, Unicode, pagination, rollback, and menu ordering.
-- DD-P03 full-screen multiline capture with immediate keyboard focus.
+- Full-screen multiline capture with immediate keyboard focus.
 - Safe draft discard confirmation and draft-preserving validation/storage errors.
 - Stable direct-capture Dispatcher action for gesture and launcher integration.
 - Automated capture tests covering success, validation, storage failure, cancellation, and Dispatcher registration.
-- DD-P04 native dashboard with a dominant capture action and up to five recent dreams.
+- Native dashboard with a dominant capture action and up to five recent dreams.
 - Paginated full history that loads summary-only records in bounded database batches.
 - Scrollable dream detail with effective date, recorded time, optional mood, and complete body.
 - Body and effective-date editing with the native KOReader date picker.
 - Identifiable delete confirmation, list long-press actions, and automatic surface refresh after CRUD.
 - Automated UI tests for empty/populated states, fallback labels, batching, detail actions, editing, and deletion.
 - Separate `Dream Diary: Dashboard` and `Dream Diary: Add new` Dispatcher actions.
-- DD-P05 persistent preferences stored separately from the dream database.
+- Persistent preferences stored separately from the dream database.
 - Optional Title and five-label Mood capture, both disabled by default.
 - Runtime-selectable wake-up, sleep, and record date assignment with a configurable night boundary.
 - Isolated English/Brazilian Portuguese Gettext catalogs with automatic locale detection and English fallback.
 - Salted PBKDF2 PIN derivation, persistent progressive throttling, and session relocking.
 - Off, History only, and Full protection modes, including a non-querying locked dashboard in History only.
 - Native Dream Diary settings, numeric PIN keypad, PIN limitation warning, and automated preference/security/i18n coverage.
-- DD-P06 validation of the shared Dispatcher contract used by gestures and SimpleUI Quick Actions.
+- Validation of the shared Dispatcher contract used by gestures and SimpleUI Quick Actions.
 - Isolated Reader and File Manager startup verification with Dream Diary installed and SimpleUI absent.
 - A translated Hide/Show keyboard control in the full-screen capture editor.
 
 ### Changed
 
+- The repository root and release archive now follow the community `dreamdiary.koplugin` convention.
 - Dream Diary now appears directly in Tools, after BookOrbit when available or after Calibre otherwise.
 - Selecting Dream Diary now opens the capture editor directly instead of a development notice.
 - Selecting Dream Diary now opens the dashboard; the general record action still opens capture directly.

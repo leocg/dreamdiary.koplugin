@@ -1,5 +1,7 @@
 /_private/
 .DS_Store
 /dist/
+/dreamdiary.sqlite3*
+/dreamdiary_settings.lua
 *.luac
 *.zip

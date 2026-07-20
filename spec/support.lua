@@ -3,8 +3,8 @@ local spec_dir = source:sub(1, 1) == "@" and source:sub(2):match("^(.*)/[^/]+$")
 local project_dir = spec_dir:match("^(.*)/spec$")
 
 package.path = table.concat({
-    project_dir .. "/dreamdiary.koplugin/?.lua",
-    project_dir .. "/dreamdiary.koplugin/?/init.lua",
+    project_dir .. "/?.lua",
+    project_dir .. "/?/init.lua",
     package.path,
 }, ";")
 

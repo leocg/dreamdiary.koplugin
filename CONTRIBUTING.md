@@ -1,11 +1,11 @@
 # Contributing to Dream Diary
 
-Dream Diary is in early v0.1 development. Please discuss large product or storage changes before implementing them so the capture-first, offline scope remains stable.
+Dream Diary is an early project with a stable v0.1 baseline. Please discuss large product or storage changes before implementing them so the capture-first, offline scope remains stable.
 
 ## Local development
 
 1. Use a KOReader v2026.03-compatible checkout.
-2. Symlink `dreamdiary.koplugin` into the checkout's user plugin directory.
+2. Symlink this repository as `dreamdiary.koplugin` into the checkout's user plugin directory.
 3. Restart KOReader after plugin metadata or loading changes.
 4. Run Lua syntax checks before opening the emulator.
 5. Test in both File Manager and Reader contexts.
@@ -14,12 +14,12 @@ Run the project specs through KOReader's own test environment:
 
 ```sh
 cd /path/to/koreader
-./kodev test --busted front /path/to/koreader-dream-diary/spec
+./kodev test --busted front /path/to/dreamdiary.koplugin/spec
 ```
 
 SQLite specs intentionally share one test file because KOReader's lazy Busted loader must not recreate the same FFI metatype in isolated file environments.
 
-The current development checkout used by the maintainer is intentionally separate from this repository. Do not commit emulator state, personal dreams, databases, API keys, or internal `_private/` documents.
+The current development checkout used by the maintainer is intentionally separate from this repository. Do not commit emulator state, personal dreams, databases, API keys, or internal planning documents maintained outside the repository.
 
 ## Product constraints
 
@@ -31,7 +31,7 @@ The current development checkout used by the maintainer is intentionally separat
 
 ## Translations
 
-English strings are the source. Translation catalogs will use Gettext POT/PO, beginning with Brazilian Portuguese. A community translation service will be introduced after the v0.1 strings stabilize.
+English strings are the source. Translation catalogs use Gettext POT/PO, and Brazilian Portuguese ships with the plugin. Additional locales are welcome; a community translation service is planned as the catalog grows.
 
 ## License
 

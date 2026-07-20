@@ -148,7 +148,7 @@ describe("Dream Diary translations", function()
         local spec_dir = source:match("^(.*)/[^/]+$")
         local project_dir = spec_dir:match("^(.*)/spec$")
         local settings = { get = function() return "pt_BR" end }
-        I18n:init { path = project_dir .. "/dreamdiary.koplugin", settings = settings }
+        I18n:init { path = project_dir, settings = settings }
         assert.are.equal("Registrar um sonho", I18n("Record a dream"))
         assert.are.equal("Proteção completa", I18n("Full protection"))
 
@@ -167,7 +167,7 @@ describe("Dream Diary translations", function()
             end,
         }
         I18n:init {
-            path = project_dir .. "/dreamdiary.koplugin",
+            path = project_dir,
             settings = { get = function() return "automatic" end },
             reader_settings = reader_settings,
         }

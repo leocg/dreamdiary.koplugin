@@ -1,0 +1,479 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Leandro Borges
+# This file is distributed under the same license as the Dream Diary package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Dream Diary 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/leocg/dreamdiary.koplugin/issues\n"
+"POT-Creation-Date: 2026-07-20 17:17-0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ui/settings.lua:132
+msgid "A secure PIN could not be created on this device."
+msgstr ""
+
+#: ui/settings.lua:270
+msgid "About PIN protection"
+msgstr ""
+
+#: ui/dashboard.lua:92 ui/dream_list.lua:94 ui/dream_list.lua:129
+msgid "All dreams"
+msgstr ""
+
+#: ui/settings.lua:28
+msgid "Automatic"
+msgstr ""
+
+#: core/mood.lua:10
+msgid "Calm"
+msgstr ""
+
+#: ui/compose.lua:175 ui/compose.lua:229 ui/compose.lua:459
+#: ui/pin_dialog.lua:98 ui/settings.lua:87 ui/settings.lua:149
+msgid "Cancel"
+msgstr ""
+
+#: _meta.lua:5
+msgid ""
+"Capture and revisit dreams locally, privately, and without leaving KOReader."
+msgstr ""
+
+#: ui/settings.lua:242
+msgid "Capture fields"
+msgstr ""
+
+#: ui/settings.lua:266
+msgid "Change PIN"
+msgstr ""
+
+#: ui/compose.lua:441
+msgid "Change date"
+msgstr ""
+
+#: ui/pin_dialog.lua:89
+msgid "Clear"
+msgstr ""
+
+#: ui/pin_dialog.lua:142 ui/pin_dialog.lua:148
+msgid "Confirm PIN"
+msgstr ""
+
+#: ui/pin_dialog.lua:96 ui/pin_dialog.lua:137
+msgid "Continue"
+msgstr ""
+
+#: ui/pin_dialog.lua:136
+msgid "Create PIN"
+msgstr ""
+
+#: ui/settings.lua:253
+msgid "Date assignment"
+msgstr ""
+
+#: ui/controller.lua:253 ui/dream_detail.lua:41
+msgid "Delete"
+msgstr ""
+
+#: ui/controller.lua:279
+msgid "Delete dream"
+msgstr ""
+
+#: ui/presentation.lua:71
+msgid "Delete this dream?"
+msgstr ""
+
+#: ui/compose.lua:403
+msgid "Discard changes"
+msgstr ""
+
+#: ui/compose.lua:403
+msgid "Discard dream"
+msgstr ""
+
+#: ui/compose.lua:399
+msgid ""
+"Discard this dream?\n"
+"\n"
+"Your text will not be saved."
+msgstr ""
+
+#: ui/compose.lua:397
+msgid ""
+"Discard your changes?\n"
+"\n"
+"Your edits will not be saved."
+msgstr ""
+
+#: core/mood.lua:13
+msgid "Disturbing"
+msgstr ""
+
+#: ui/presentation.lua:53
+msgid "Dream"
+msgstr ""
+
+#: _meta.lua:4 main.lua:126 ui/dashboard.lua:112 ui/dashboard.lua:143
+msgid "Dream Diary"
+msgstr ""
+
+#: main.lua:65
+msgid ""
+"Dream Diary could not initialize local storage.\n"
+"\n"
+"Restart KOReader and check the log for details."
+msgstr ""
+
+#: ui/controller.lua:114
+msgid "Dream Diary could not load the dashboard."
+msgstr ""
+
+#: ui/controller.lua:148
+msgid "Dream Diary could not load the dream list."
+msgstr ""
+
+#: ui/settings.lua:298 ui/settings.lua:313
+msgid "Dream Diary settings"
+msgstr ""
+
+#: integration/dispatcher.lua:22
+msgid "Dream Diary: Add new"
+msgstr ""
+
+#: integration/dispatcher.lua:16
+msgid "Dream Diary: Dashboard"
+msgstr ""
+
+#: ui/compose.lua:284 ui/settings.lua:110 ui/settings.lua:251
+msgid "Dream date"
+msgstr ""
+
+#: ui/compose.lua:267 ui/presentation.lua:58
+msgid "Dream date:"
+msgstr ""
+
+#: ui/controller.lua:293
+msgid "Dream deleted."
+msgstr ""
+
+#: ui/compose.lua:367
+msgid "Dream saved."
+msgstr ""
+
+#: ui/compose.lua:165
+msgid "Dream title"
+msgstr ""
+
+#: ui/compose.lua:367
+msgid "Dream updated."
+msgstr ""
+
+#: ui/controller.lua:252 ui/dream_detail.lua:33
+msgid "Edit"
+msgstr ""
+
+#: ui/compose.lua:476
+msgid "Edit dream"
+msgstr ""
+
+#: ui/settings.lua:29
+msgid "English"
+msgstr ""
+
+#: ui/pin_dialog.lua:37 ui/pin_dialog.lua:109 ui/pin_dialog.lua:124
+#: ui/pin_dialog.lua:127
+msgid "Enter PIN"
+msgstr ""
+
+#: ui/settings.lua:173 ui/settings.lua:212
+msgid "Enter current PIN"
+msgstr ""
+
+#: ui/settings.lua:22
+msgid "Full protection"
+msgstr ""
+
+#: ui/compose.lua:91 ui/compose.lua:449
+msgid "Hide keyboard"
+msgstr ""
+
+#: ui/settings.lua:21
+msgid "History only"
+msgstr ""
+
+#: ui/settings.lua:150
+msgid "I understand"
+msgstr ""
+
+#: ui/pin_dialog.lua:126
+msgid "Incorrect PIN."
+msgstr ""
+
+#: ui/settings.lua:279
+msgid "Interface language"
+msgstr ""
+
+#: ui/controller.lua:278
+msgid "Keep dream"
+msgstr ""
+
+#: ui/compose.lua:402
+msgid "Keep writing"
+msgstr ""
+
+#: ui/settings.lua:236 ui/settings.lua:277
+msgid "Language"
+msgstr ""
+
+#: ui/compose.lua:233
+msgid "Mood on waking"
+msgstr ""
+
+#: ui/compose.lua:74 ui/presentation.lua:62
+msgid "Mood:"
+msgstr ""
+
+#: core/mood.lua:11
+msgid "Neutral"
+msgstr ""
+
+#: ui/settings.lua:116 ui/settings.lua:257
+msgid "Night starts at"
+msgstr ""
+
+#: ui/settings.lua:193
+msgid "No PIN gate"
+msgstr ""
+
+#: ui/pin_dialog.lua:36
+msgid "No digits entered"
+msgstr ""
+
+#: ui/dashboard.lua:55 ui/dream_list.lua:58
+msgid "No dreams recorded yet. Write down whatever you remember."
+msgstr ""
+
+#: ui/compose.lua:70 ui/compose.lua:74 ui/compose.lua:209
+msgid "Not set"
+msgstr ""
+
+#: ui/settings.lua:7 ui/settings.lua:20
+msgid "Off"
+msgstr ""
+
+#: ui/settings.lua:7
+msgid "On"
+msgstr ""
+
+#: ui/compose.lua:168
+msgid "Optional title"
+msgstr ""
+
+#: ui/pin_dialog.lua:69
+msgid "PIN must contain 4 to 12 digits."
+msgstr ""
+
+#: ui/settings.lua:202 ui/settings.lua:262
+msgid "PIN protection"
+msgstr ""
+
+#: ui/settings.lua:146
+msgid ""
+"PIN protects access inside KOReader. It does not encrypt your dream database "
+"or backups.\n"
+"\n"
+"Someone with direct access to the device files may still read your dreams."
+msgstr ""
+
+#: ui/pin_dialog.lua:147
+msgid "PINs do not match. Try again."
+msgstr ""
+
+#: core/mood.lua:9
+msgid "Pleasant"
+msgstr ""
+
+#: ui/settings.lua:30
+msgid "Português (Brasil)"
+msgstr ""
+
+#: ui/settings.lua:260
+msgid "Privacy"
+msgstr ""
+
+#: ui/dashboard.lua:68
+msgid "Recent dreams"
+msgstr ""
+
+#: ui/compose.lua:476 ui/dashboard.lua:30 ui/dream_list.lua:49
+msgid "Record a dream"
+msgstr ""
+
+#: ui/settings.lua:14
+msgid "Record date"
+msgstr ""
+
+#: ui/presentation.lua:59
+msgid "Recorded:"
+msgstr ""
+
+#: ui/settings.lua:194
+msgid "Recording stays instant; saved dreams are protected"
+msgstr ""
+
+#: ui/pin_dialog.lua:143
+msgid "Save PIN"
+msgstr ""
+
+#: ui/compose.lua:466
+msgid "Save changes"
+msgstr ""
+
+#: ui/compose.lua:466
+msgid "Save dream"
+msgstr ""
+
+#: ui/settings.lua:266
+msgid "Set PIN"
+msgstr ""
+
+#: ui/compose.lua:285
+msgid "Set date"
+msgstr ""
+
+#: ui/settings.lua:120
+msgid "Set time"
+msgstr ""
+
+#: ui/compose.lua:183
+msgid "Set title"
+msgstr ""
+
+#: ui/dashboard.lua:44 ui/dashboard.lua:60 ui/dashboard.lua:98
+msgid "Settings"
+msgstr ""
+
+#: ui/settings.lua:248
+msgid "Show Mood"
+msgstr ""
+
+#: ui/settings.lua:244
+msgid "Show Title"
+msgstr ""
+
+#: ui/compose.lua:91
+msgid "Show keyboard"
+msgstr ""
+
+#: ui/settings.lua:13
+msgid "Sleep date"
+msgstr ""
+
+#: ui/settings.lua:133
+msgid "The PIN could not be saved."
+msgstr ""
+
+#: ui/settings.lua:272
+msgid ""
+"The PIN is a privacy barrier inside KOReader. It does not encrypt the SQLite "
+"database or backups.\n"
+"\n"
+"History only keeps recording instant and protects saved dreams. Full "
+"protection also asks for the PIN before recording."
+msgstr ""
+
+#: ui/settings.lua:195
+msgid "The PIN is also required before recording"
+msgstr ""
+
+#: ui/controller.lua:284
+msgid "The dream was not deleted. Try again."
+msgstr ""
+
+#: ui/settings.lua:117
+msgid "This boundary is used to assign dreams to the sleep or wake-up date."
+msgstr ""
+
+#: ui/presentation.lua:75
+msgid "This cannot be undone."
+msgstr ""
+
+#: ui/controller.lua:209 ui/controller.lua:243 ui/controller.lua:271
+msgid "This dream could not be found."
+msgstr ""
+
+#: ui/controller.lua:188
+msgid "This dream could not be opened for editing."
+msgstr ""
+
+#: ui/compose.lua:70
+msgid "Title:"
+msgstr ""
+
+#: ui/pin_dialog.lua:123
+msgid "Too many attempts. Try again in %1 seconds."
+msgstr ""
+
+#: core/mood.lua:12
+msgid "Uneasy"
+msgstr ""
+
+#: ui/pin_dialog.lua:110
+msgid "Unlock"
+msgstr ""
+
+#: ui/dashboard.lua:39
+msgid "Unlock dream history"
+msgstr ""
+
+#: ui/presentation.lua:36
+msgid "Untitled dream"
+msgstr ""
+
+#: ui/settings.lua:12
+msgid "Wake-up date"
+msgstr ""
+
+#: ui/compose.lua:354
+msgid "Write something you remember before saving."
+msgstr ""
+
+#: ui/compose.lua:478
+msgid "Write whatever you remember…"
+msgstr ""
+
+#: ui/compose.lua:356
+msgid ""
+"Your changes were not saved.\n"
+"\n"
+"Your text is still here. Check the fields and try again."
+msgstr ""
+
+#: ui/compose.lua:344
+msgid ""
+"Your changes were not saved.\n"
+"\n"
+"Your text is still here. Try again."
+msgstr ""
+
+#: ui/compose.lua:358
+msgid ""
+"Your dream was not saved.\n"
+"\n"
+"Your text is still here. Check the fields and try again."
+msgstr ""
+
+#: ui/compose.lua:346
+msgid ""
+"Your dream was not saved.\n"
+"\n"
+"Your text is still here. Try again."
+msgstr ""

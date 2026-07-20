@@ -10,14 +10,14 @@ The plugin is pinned directly in KOReader's **Tools** menu, after BookOrbit when
 
 ## v0.1 features
 
-- Fast, full-screen dream capture with the body focused first. *(Implemented in DD-P03.)*
+- Fast, full-screen dream capture with the body focused first.
 - Local SQLite storage with no account, telemetry, or runtime network requests.
-- Dashboard, paginated history, dream details, body/date editing, and confirmed deletion. *(Implemented in DD-P04.)*
-- Optional Title and Mood fields, disabled by default. *(Implemented in DD-P05.)*
-- Three dream-date modes: wake-up date, sleep date, or record date. *(Implemented in DD-P05.)*
-- English and Brazilian Portuguese, with automatic language detection and English fallback. *(Implemented in DD-P05.)*
-- KOReader menu, gesture/keyboard actions, and SimpleUI Quick Action support. *(Validated in DD-P06, including startup without SimpleUI.)*
-- Optional PIN protection with three levels. *(Implemented in DD-P05.)*
+- Dashboard, paginated history, dream details, body/date editing, and confirmed deletion.
+- Optional Title and Mood fields, disabled by default.
+- Three dream-date modes: wake-up date, sleep date, or record date.
+- English and Brazilian Portuguese, with automatic language detection and English fallback.
+- KOReader menu, gesture/keyboard actions, and SimpleUI Quick Action support.
+- Optional PIN protection with three levels.
   - **Off:** no PIN.
   - **History only:** recording stays instant; saved dreams and history require the PIN.
   - **Full protection:** the PIN is also required before recording.
@@ -42,7 +42,7 @@ The KOReader emulator validates layout and logic, not e-ink refresh, physical to
 
 For the v0.1.0 release package:
 
-1. Extract `koreader-dream-diary-v0.1.0.zip`.
+1. Download `dreamdiary.koplugin-v0.1.0.zip` from [GitHub Releases](https://github.com/leocg/dreamdiary.koplugin/releases) and extract it.
 2. Copy the resulting `dreamdiary.koplugin` directory into KOReader's `plugins` directory.
 3. Confirm the final path is `<KOReader>/plugins/dreamdiary.koplugin/main.lua`, without an extra nested directory.
 4. Restart KOReader. Dream Diary should appear directly in **Tools**.
@@ -83,7 +83,7 @@ For a consistent manual backup, fully exit KOReader before copying both files. T
 This repository is designed to be tested against a separate KOReader checkout. Create a symlink from KOReader's development plugin directory to this repository:
 
 ```sh
-ln -s /path/to/koreader-dream-diary/dreamdiary.koplugin \
+ln -s /path/to/dreamdiary.koplugin \
   /path/to/koreader/.koreader-dev/plugins/dreamdiary.koplugin
 ```
 
@@ -95,16 +95,16 @@ Run the automated suite through the KOReader checkout so it uses the same LuaJIT
 
 ```sh
 cd /path/to/koreader
-./kodev test --busted front /path/to/koreader-dream-diary/spec
+./kodev test --busted front /path/to/dreamdiary.koplugin/spec
 ```
 
 On macOS, make sure GNU `getopt` is ahead of `/usr/bin/getopt` in `PATH`, as required by KOReader's test runner.
 
-Project planning and internal development guides are intentionally kept in a gitignored `_private/` directory and are never packaged in releases.
+Private planning and internal development guides are maintained outside this repository and are never packaged in releases.
 
 ## Translations
 
-English is the source and fallback language. Brazilian Portuguese ships with v0.1. The project uses an isolated Gettext catalog at `dreamdiary.koplugin/locale`, so changing the plugin language does not replace KOReader's global translations. Automatic follows Brazilian Portuguese when KOReader uses a Portuguese locale and otherwise falls back to English. The portable POT/PO files are the contribution source; a Crowdin workflow is planned after the public strings stabilize.
+English is the source and fallback language. Brazilian Portuguese ships with v0.1. The project uses an isolated Gettext catalog in `locale`, so changing the plugin language does not replace KOReader's global translations. Automatic follows Brazilian Portuguese when KOReader uses a Portuguese locale and otherwise falls back to English. The portable POT/PO files are the contribution source; a Crowdin workflow is planned after the public strings stabilize.
 
 ## Roadmap
 

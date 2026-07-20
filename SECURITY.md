@@ -4,7 +4,7 @@ Dream Diary stores highly personal text. Security and privacy regressions are tr
 
 ## Reporting a vulnerability
 
-Do not post dream contents, PINs, API keys, database files, device paths, or other sensitive data in a public issue. Once the public GitHub repository is available, use GitHub's private vulnerability reporting or contact the maintainer privately.
+Do not post dream contents, PINs, API keys, database files, device paths, or other sensitive data in a public issue. Use [GitHub's private vulnerability reporting](https://github.com/leocg/dreamdiary.koplugin/security/advisories/new) or contact the maintainer privately.
 
 ## v0.1 security boundary
 

@@ -10,14 +10,14 @@ O plugin fica fixado diretamente no menu **Tools** do KOReader, depois do BookOr
 
 ## Funcionalidades da v0.1
 
-- Captura rápida em tela cheia, com o corpo do sonho recebendo o foco primeiro. *(Implementada no DD-P03.)*
+- Captura rápida em tela cheia, com o corpo do sonho recebendo o foco primeiro.
 - Armazenamento local em SQLite, sem conta, telemetria ou requests de rede no runtime.
-- Dashboard, histórico paginado, detalhe, edição de corpo/data e exclusão confirmada. *(Implementados no DD-P04.)*
-- Campos Title e Mood opcionais, desligados por padrão. *(Implementados no DD-P05.)*
-- Três modos de data: dia de acordar, dia de dormir ou data do registro. *(Implementados no DD-P05.)*
-- Inglês e português brasileiro, com detecção automática e fallback em inglês. *(Implementados no DD-P05.)*
-- Menu do KOReader, ações para gesto/teclado e Quick Action do SimpleUI. *(Validado no DD-P06, incluindo inicialização sem SimpleUI.)*
-- Proteção opcional por PIN com três níveis. *(Implementada no DD-P05.)*
+- Dashboard, histórico paginado, detalhe, edição de corpo/data e exclusão confirmada.
+- Campos Title e Mood opcionais, desligados por padrão.
+- Três modos de data: dia de acordar, dia de dormir ou data do registro.
+- Inglês e português brasileiro, com detecção automática e fallback em inglês.
+- Menu do KOReader, ações para gesto/teclado e Quick Action do SimpleUI.
+- Proteção opcional por PIN com três níveis.
   - **Desativado:** sem PIN.
   - **Somente histórico:** registrar continua imediato; sonhos salvos e histórico exigem o PIN.
   - **Proteção completa:** o PIN também é exigido antes de registrar.
@@ -42,7 +42,7 @@ O emulador do KOReader valida layout e lógica, não refresh e-ink, toque físic
 
 Para o pacote da release v0.1.0:
 
-1. Extraia `koreader-dream-diary-v0.1.0.zip`.
+1. Baixe `dreamdiary.koplugin-v0.1.0.zip` em [GitHub Releases](https://github.com/leocg/dreamdiary.koplugin/releases) e extraia o arquivo.
 2. Copie o diretório resultante `dreamdiary.koplugin` para a pasta `plugins` do KOReader.
 3. Confirme que o caminho final é `<KOReader>/plugins/dreamdiary.koplugin/main.lua`, sem uma pasta extra intermediária.
 4. Reinicie o KOReader. O Dream Diary deve aparecer diretamente em **Tools**.
@@ -83,7 +83,7 @@ Para um backup manual consistente, encerre completamente o KOReader antes de cop
 Este repositório foi preparado para testes com um checkout separado do KOReader. Crie um symlink do diretório de plugins de desenvolvimento do KOReader para este repositório:
 
 ```sh
-ln -s /caminho/koreader-dream-diary/dreamdiary.koplugin \
+ln -s /caminho/dreamdiary.koplugin \
   /caminho/koreader/.koreader-dev/plugins/dreamdiary.koplugin
 ```
 
@@ -95,16 +95,16 @@ Execute a suíte automatizada pelo checkout do KOReader para usar o mesmo LuaJIT
 
 ```sh
 cd /caminho/para/koreader
-./kodev test --busted front /caminho/para/koreader-dream-diary/spec
+./kodev test --busted front /caminho/para/dreamdiary.koplugin/spec
 ```
 
 No macOS, o GNU `getopt` precisa vir antes de `/usr/bin/getopt` no `PATH`, conforme exigido pelo runner do KOReader.
 
-Planejamento e guias internos ficam intencionalmente em `_private/`, pasta ignorada pelo Git e nunca incluída nos pacotes de release.
+Planejamento e guias internos são mantidos fora deste repositório e nunca entram nos pacotes de release.
 
 ## Traduções
 
-Inglês é o idioma-fonte e fallback. Português brasileiro acompanha a v0.1. O projeto usa um catálogo Gettext isolado em `dreamdiary.koplugin/locale`, portanto mudar o idioma do plugin não substitui as traduções globais do KOReader. O modo Automático usa português brasileiro quando o KOReader está em uma localidade portuguesa e inglês nos demais casos. Os arquivos POT/PO portáveis são a fonte para contribuições; um fluxo comunitário pelo Crowdin será configurado depois que as strings públicas estabilizarem.
+Inglês é o idioma-fonte e fallback. Português brasileiro acompanha a v0.1. O projeto usa um catálogo Gettext isolado em `locale`, portanto mudar o idioma do plugin não substitui as traduções globais do KOReader. O modo Automático usa português brasileiro quando o KOReader está em uma localidade portuguesa e inglês nos demais casos. Os arquivos POT/PO portáveis são a fonte para contribuições; um fluxo comunitário pelo Crowdin será configurado depois que as strings públicas estabilizarem.
 
 ## Roadmap
 
